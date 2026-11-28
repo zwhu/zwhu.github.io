@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uber 如何评测每月百万次 Agent Skill 调用 · 结构化摘要</title>
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./translation.css?v=20261103">
+<link rel="stylesheet" href="./archive.css"><link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><style>
+.translation-content .cell h2{margin-top:22px}
+.translation-content .cell blockquote{margin:0 0 12px;padding:8px 14px;border-left:2px solid var(--line);color:var(--muted);font-size:14px;line-height:1.95}
+.translation-content .cell table{border-collapse:collapse;width:100%;font-size:13px;margin:0 0 14px}
+.translation-content .cell th,.translation-content .cell td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.large .cell blockquote,.large .cell th,.large .cell td{font-size:16px}
+.translation-content .cell figcaption,.translation-content .cell .fig-list{font-size:13px;color:var(--muted)}
+.translation-content .cell .fig-list{padding-left:20px;margin:0 0 14px}
+</style>
+
+<!-- SEO:start -->
+<meta name="description" content="对 Uber Engineering 文章《How Uber Evals 1 Million Agent Skill Invocations a Month》的中文结构化摘要：梳理企业规模下 skill 的分发、评测、成本与持续改进，并链回原文。不是全文翻译。">
+<link rel="canonical" href="https://zwhu.github.io/how-uber-evals-agent-skills.html">
+<meta name="author" content="zwhu">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zwhu 的技术博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Uber 如何评测每月百万次 Agent Skill 调用 · 结构化摘要">
+<meta property="og:description" content="对 Uber Engineering 文章《How Uber Evals 1 Million Agent Skill Invocations a Month》的中文结构化摘要：梳理企业规模下 skill 的分发、评测、成本与持续改进，并链回原文。不是全文翻译。">
+<meta property="og:url" content="https://zwhu.github.io/how-uber-evals-agent-skills.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Uber 如何评测每月百万次 Agent Skill 调用 · 结构化摘要">
+<meta name="twitter:description" content="对 Uber Engineering 文章《How Uber Evals 1 Million Agent Skill Invocations a Month》的中文结构化摘要：梳理企业规模下 skill 的分发、评测、成本与持续改进，并链回原文。不是全文翻译。">
+<meta name="twitter:site" content="@zwhu__">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zwhu.github.io/#website","url":"https://zwhu.github.io/","name":"zwhu 的技术博客","inLanguage":"zh-CN","publisher":{"@id":"https://zwhu.github.io/#author"}},{"@type":"Person","@id":"https://zwhu.github.io/#author","name":"zwhu","url":"https://zwhu.github.io/about.html","sameAs":["https://github.com/zwhu","https://x.com/zwhu__"]},{"@type":"WebPage","@id":"https://zwhu.github.io/how-uber-evals-agent-skills.html#webpage","url":"https://zwhu.github.io/how-uber-evals-agent-skills.html","name":"Uber 如何评测每月百万次 Agent Skill 调用 · 结构化摘要","description":"对 Uber Engineering 文章《How Uber Evals 1 Million Agent Skill Invocations a Month》的中文结构化摘要：梳理企业规模下 skill 的分发、评测、成本与持续改进，并链回原文。不是全文翻译。","inLanguage":"zh-CN","isPartOf":{"@id":"https://zwhu.github.io/#website"},"mainEntity":{"@id":"https://zwhu.github.io/how-uber-evals-agent-skills.html#article"}},{"@type":"BlogPosting","@id":"https://zwhu.github.io/how-uber-evals-agent-skills.html#article","url":"https://zwhu.github.io/how-uber-evals-agent-skills.html","headline":"Uber 如何评测每月百万次 Agent Skill 调用","description":"对 Uber Engineering 文章《How Uber Evals 1 Million Agent Skill Invocations a Month》的中文结构化摘要：梳理企业规模下 skill 的分发、评测、成本与持续改进，并链回原文。不是全文翻译。","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://zwhu.github.io/how-uber-evals-agent-skills.html#webpage"},"author":{"@type":"Person","name":"zwhu","url":"https://zwhu.github.io/about.html"},"publisher":{"@id":"https://zwhu.github.io/#author"},"datePublished":"2026-11-28","isBasedOn":{"@type":"Article","name":"How Uber Evals 1 Million Agent Skill Invocations a Month","url":"https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/","inLanguage":"en","datePublished":"2026-11-23"}}]}</script>
+<!-- SEO:end -->
+</head>
+<body class="translation-page single"><!-- site:header:start --><header class="site-header"><a class="brand" href="./index.html">zwhu<span>.</span></a><nav aria-label="主导航"><a href="./index.html#writing">思考</a><a href="./translations.html" aria-current="location">翻译留档</a><a href="./learning.html">交互式学习</a><a href="./about.html">关于</a></nav></header><!-- site:header:end -->
+<section class="translation-header">
+<div class="eyebrow">翻译留档 / 结构化摘要</div>
+<h1>Uber 如何评测每月百万次 Agent Skill 调用</h1>
+<p class="subtitle" lang="en">How Uber Evals 1 Million Agent Skill Invocations a Month</p>
+<div class="meta"><span>原文作者：Andrew Mager、Jason Varbedian、Uday Kiran Medisetty</span><span>原文发布：2026 年 11 月 23 日</span><span>阅读时长：约 8 分钟</span><a href="https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/" target="_blank" rel="noopener noreferrer">阅读 Uber 工程博客原文 ↗</a><a href="https://x.com/UberEng/status/2125008806249930999" target="_blank" rel="noopener noreferrer">在 X 阅读原文 ↗</a></div>
+<div class="notice"><strong>这是结构化摘要，不是全文翻译。</strong>原文由 Uber Engineering 发布，版权归 Uber 所有。Uber 的使用条款未授予复制、改编或公开发表衍生作品的许可，因此本页只做导读，保留少量短引文，插图以链接指向原文，不在本站托管。数字和例子均出自原文，细节请以原文为准。整理 zwhu。</div>
+<div class="toolbar" aria-label="阅读设置">
+  <button id="size" type="button" aria-pressed="false">放大字号</button>
+  <button id="print" type="button">打印 / 保存 PDF</button>
+  <span class="hint">中文导读 · 请到原文查看插图与全文</span>
+</div>
+</section>
+<main id="content" class="translation-content">
+<section class="pair"><div class="cell cn">
+
+<h2>先说结论</h2>
+<p>Uber 这篇工程博客要回答的，不是“怎么写一份 <code>SKILL.md</code>”，而是 skill 成为全公司资产之后，分发、发现、评测、成本和持续改进分别怎么做。他们的共享技能市场从 2025 年 10 月的 1 个 skill，一年内超过 5000 个；作者写道，单月调用已经超过 100 万次。</p>
+<p>作者是 Andrew Mager（Staff Engineer，<a href="https://x.com/Mager" target="_blank" rel="noopener noreferrer">@Mager</a>）、Jason Varbedian（Sr Staff Engineer，<a href="https://x.com/JasonVarbedian" target="_blank" rel="noopener noreferrer">@JasonVarbedian</a>）和 Uday Kiran Medisetty（VP, Distinguished Engineer，<a href="https://x.com/udaykiran" target="_blank" rel="noopener noreferrer">@udaykiran</a>）。同一篇文章也以 X Article 的形式由 <a href="https://x.com/UberEng" target="_blank" rel="noopener noreferrer">@UberEng</a> 发布。skill 被他们当作 Uber「软件工厂」的一块积木，面向正在全公司推广 agent 的团队。</p>
+
+<h2>Skill 是什么</h2>
+<p>在他们的定义里，一份 skill 是一段被打包好的工作流：可以是 runbook、团队流程，或专家原本手做的任务，短的可以是改一个 Linear 工单，长的可以是完整的根因分析。磁盘上它是一个目录，核心是带名称、描述和指令正文的 <code>SKILL.md</code>，旁边可以放脚本和参考文件。开放格式见 <a href="https://agentskills.io/" target="_blank" rel="noopener noreferrer">Agent Skills 规范</a>。</p>
+<p>加载分三层，所以市场里即使有几千份 skill，平时也只为每份付出很短的描述：</p>
+<ul>
+<li>始终加载：名称和描述，大约 100 个 token，用来判断这份 skill 是否适用；</li>
+<li>运行时加载：指令正文，控制在 500 行以内；</li>
+<li>按需加载：脚本和参考文件，只在用到的步骤读取。</li>
+</ul>
+<p>文中引用 Shyam Sankar 的一句话，把工作流放到企业的中心位置：</p>
+<blockquote lang="en">“the atomic unit of the enterprise is the workflow.”</blockquote>
+<p>出处是 Sankar 接受 Ben Thompson 采访，刊于 Stratechery，2026 年 10 月 29 日，见原文参考文献 [1]。</p>
+
+<h2>一个仓库、三层市场、一个安装入口</h2>
+<p>全公司的 skill 放进同一个 Git 仓库。版本控制本身就带上了所有者、审查和历史。市场分成三层，升级时要过评测和质量、有用性检查，要求随层级升高：</p>
+<ul>
+<li><strong>Domain</strong>：任何团队都可以开自己的区域，指定审查人；同行一次批准加上 CI 即可发布，不必等中央团队。</li>
+<li><strong>Core</strong>：用得广的 skill 升到这里，由团队推荐、测试和维护，平台组审查每次改动。</li>
+<li><strong>Always-on</strong>：大约 100 份对大多数人都有用的 skill，新员工第一次运行就已启用，覆盖 pull request、代码审查、工具访问、数据分析和聊天。</li>
+</ul>
+<p>公司同时支持多种 agent。他们做了命令行工具 <code>aifx</code>，用来启动各类 agent、管理 skill、发起 MCP 调用、做可观测性，并抹平各平台在 skill 定义和安装上的差异。一个人或一个 agent 可以执行 <code>aifx plugin add data-analyst</code> 安装一组 skill（他们称为 plugin），或 <code>aifx skill add analyze</code> 安装单份 skill。选择记在一份配置里，下一次启动的无论是 Claude Code、Codex 还是 OpenCode，用的是同一批 skill。</p>
+<p>配置按层合并：公司默认、团队或项目、仓库、工作目录、用户，以及本地覆盖。后面的层只追加 plugin，不删除前面已有的，所以仓库可以声明在这个仓库里工作的人都该装哪些 plugin。角色（工程师、数据科学家等）也由 <code>aifx</code> 配好默认 skill。</p>
+
+<h2>发现和用量</h2>
+<p>技能一多，找对 skill 就成了问题。他们做了名为 <code>find-skills</code> 的 skill，可以查找、下载一份合格的 skill，并在具体工作流里跑起来。发现还靠评测、调用次数和一份质量分。借助内部的 context graph，员工可以直接问：</p>
+<blockquote lang="en">“Give me the skills my peers are using that I'm not.”</blockquote>
+<p>用量来自 agent hook 里的 OpenTelemetry 事件，例如会话开始或一次工具调用。如果这次调用的是 skill，事件会记下 skill、版本，以及是 agent 自己选的，还是用户敲了命令。事件不携带 prompt 正文，也不携带文件内容。他们为每份 skill 计算 12 项指标，其中包括用户数、留存、成本、延迟和错误；作者在内部工具 Skill Workshop 的 skill 页面上可以看到这些数。</p>
+
+<h2>质量：先写规格，再评测，必要时做减法</h2>
+<p>Skill Workshop 是插件加 Web 应用，覆盖一份 skill 的生命周期：编写、测试、经由市场发布，再根据真实运行结果改进，直到更好的模型让它不再必要、最终退役。每份 skill 先有一份明确的规格，记下目标、产出、必须或禁止的工具动作，以及面向哪些 agent 和模型。Workshop 由规格编译出 <code>SKILL.md</code> 和测试 prompt；模型和 agent 变了就重新编译，意图留在规格里，实现可以跟着改。</p>
+<p>他们把好 skill 和常见问题、论文与模型提示指南收成一套通过/失败的 linter。文中点出几条特别有用的：步骤要编号，每一步只有一个目标，并且至少有某种软校验；每一步给出具体命令，检查结果后再进入下一步；还要有错误恢复表，列出失败和对应修法，<span lang="en">“Try again”</span> 不算。</p>
+<p>评测套件的经验配比是：大约 5% 的 golden case（固定输入、期望输出，并 mock 工具），80% 用真实 prompt、按轨迹打分，15% 由作者评判。轨迹指的是 agent 是否按预期的顺序使用了该用的 skill 和工具。评测在三处跑：后台 agent 平台 Minion、托管沙箱 AES，以及远程开发机 devpods。隔离环境会暴露「只在作者笔记本上能跑」的依赖，例如写死的路径、本地缓存文档，或特定操作系统工具。</p>
+<p>面对非确定性的模型，他们的经验是：评测在 70%–90% 的运行中通过，往往比 100% 通过更有用。答案会变，评判也会变。</p>
+<blockquote lang="en">“A 100% pass rate may mean an eval is missing meaningful changes in the answer.”</blockquote>
+<p>轨迹评测看的是 agent 打算做什么、为什么，而不是最终结果：有没有按预期走 MCP 或流程，有没有查表、读文档、看 context graph，有没有去查错误恢复说明。他们同时用结果分和轨迹分，来评估对 skill 和工作流的改动。</p>
+<p>他们还会做消融：在隔离环境里用同一批真实 prompt，比较「带这份 skill」「不带」以及「只保留其中一部分」，并由盲审挑选更好的回答。模型变强之后，多出来的文字有时会降低表现，所以他们也测删字。原文配图给出了各 skill 在盲比中的胜率及 95% 区间。作者的判断是：多数情况下，skill 让会话更成功，成本也更低；收益最大的，是给了 agent 不容易自己找到或理解的东西，例如内部文档，或跑数仓查询的方法。</p>
+
+<h2>成本，以及能写成代码就不要交给模型</h2>
+<p>一份会改进答案的 skill 本身也有成本：指令、工具调用和返回结果都会进入上下文，会话里后面每一轮都要再付一次。他们用会话成本的周期性快照，取 skill 调用前最后一次合计、调用后第一次合计，两者相减，作为这一次调用的成本；再按日加总、除以次数，得到每次调用的平均成本。这个数字包含模型阅读 skill、随后的轮次，以及这段窗口里的其他工具调用，用来看钱花在哪里，并比较改动前后。</p>
+<p>一个具体例子来自跑数仓查询的 skill：消融里，没有这份 skill 的会话工具调用多 13%，工具错误是六倍，耗时多 31%，带 skill 的回答在比较中赢了 87%。</p>
+<p>用得最多的 skill 由中央团队抓效率，平台负责人像对待界面或软件一样对待 skill 所有权，并设立质量和效率指标。文中写到几条已经用过的办法：</p>
+<ul>
+<li>能确定执行的步骤写成脚本，不要让模型去读每一份工具定义和每一段结果。这就是下面的 Code Mode。</li>
+<li>把 skill 派给更便宜模型上的 worker：查找用小模型，需要对照结果时再用最强的模型。大段工具结果留在 worker 的上下文里，只把有界的摘要返回给调用方。一篇 tracing skill 在改动前后对比中，每次调用成本下降 46%；一篇 deployment skill 第一周没有下降，所以他们改完会再单独测量。</li>
+<li>结果又小、又每次都需要时，在 skill 加载时就跑脚本，把输出写进 prompt，少一轮模型调用。一篇搜索 skill 从四轮降到三轮，平均成本下降 32%。</li>
+<li>把轮询移出主会话。在花费最高的 20 个会话里，通知轮次大约占了三分之一。他们在 9 月把 pull request 监控 skill 的轮询，交给更便宜模型上的后台 agent。</li>
+</ul>
+<p>Code Mode 受 <a href="https://blog.cloudflare.com/code-mode/" target="_blank" rel="noopener noreferrer">Cloudflare Code Mode</a> 启发。作者看到大量 token 花在同一类调用上：跑查询并读返回、读写 Slack、搜索远程代码、读写邮件。Agent 真正要的是结果，却要把全过程送进模型的上下文，又慢又贵。默认把 MCP 装进客户端更糟：每次调用都预加载全部工具的完整描述，工具超过 100 个时，用户还没输入，这些定义就要占掉 5 万到 7 万 token。</p>
+<p>他们把这些流程改成通过网关调用工具的工具脚本；在他们的配置里，这样避免了预加载那些工具定义，agent 也只读结果里需要的部分。这些 Code Mode skill 后来成为可按名称引用的包，供公司里其他 skill 复用。他们还禁止在 skill 和 plugin 里放置用于安装工具服务器的 <code>.mcp.json</code>。</p>
+
+<h2>Agent 自己报缺陷，人再补信号</h2>
+<p>模型升级、工具改了参数、harness 改了运行方式，都可能让一份 skill 突然不能用。Agent 往往最先看见：帮助文档里有、工具却拒绝的 flag；出错仍返回退出码 0 的命令；本该有匹配却空着的查询；或者已经花了上百轮还在和一个奇怪的错误缠斗。绕过去会浪费 token 和上下文。他们加了一份始终可用的 skill <code>log-papercut</code>，让 agent 在不必被要求的情况下，把看到的摩擦和缺陷记下来。</p>
+<p>每条报告叫 papercut，写明尝试了什么、预期是什么、实际发生了什么、怎样修。全部进同一张仪表盘，按 skill 归组。处理顺序是归组、分诊、根因、修复、评测、批准；上线后再测量、检查回归，然后关单。作者写道，三个月里 agent 提交了数千条 papercut，已修好数百条，并给出几个例子：pull request skill 把 commit message 写到共享临时文件，并发会话会改到对方的 PR；deployment skill 让 agent 传 epoch 秒，而 API 要的是毫秒；配置查询在键不存在时静默返回了另一个属性；某个没有 CI 的仓库上，pull request skill 反复打到 404，直到超时。</p>
+<p>与 agent 自己的判断分开，他们还给 agent 会话配了人类评分。在自动软件维护工厂 Fawkes 里，做代码维护的 skill 会开出 PR；如果 PR 收到评论、反复修改，或最终没被接受，这些信号会用来改进写出它的 skill，被挡住的 PR 也会进入评测集。同一模式还用在其他领域和 agent 平台上。相关背景见他们此前的文章 <a href="https://www.uber.com/us/en/blog/efficient-software-factory/" target="_blank" rel="noopener noreferrer">Efficient Software Factory</a>。</p>
+
+<h2>他们接下来要做的事</h2>
+<p>作者认为，随着用量上升、模型变好，重心已经从“再写一份 skill”转到质量和评测。仍然开放的问题，是那些很少跑、但一旦出错影响很大、又很难评判的工作流。他们正在尝试轨迹和 trace 分析、结构化的人工标注，以及 skill 路由。下一步包括：对 skill 内容做 A/B 和金丝雀发布；按模型族编译不同措辞和长度的 <code>SKILL.md</code>；按评测索引会话 trace；向用户推荐该用的 skill；以及一个任务路由器，把用户要做的事分到合适的 agent、skill 和上下文。</p>
+<p>文末致谢了 AIFX、Developer Platform、Michelangelo、uReview、Fawkes、Minion、Cortana、Agentic XP、Conan AI 等团队，以及在市场里编写和维护 skill 的数百名工程师。封面图注明由 ChatGPT 生成。</p>
+
+<h2>原文插图</h2>
+<p>原文配有封面和多幅图（含动画），版权同属原文，本页不转载、不托管。图题按原文归纳如下，请到 <a href="https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/" target="_blank" rel="noopener noreferrer">Uber 工程博客原文</a> 查看。</p>
+<ol class="fig-list" lang="en">
+<li>A skill folder, and when an agent loads each part of it.</li>
+<li>Skills in the agent marketplace at the end of each week over 13 months, counted from the repository's Git history.</li>
+<li>Recorded skill invocations per month, March to October 2026, across Claude Code, OpenCode, Codex, and Uber's internal agent.</li>
+<li>The three tiers, what a plugin contains, and the path from pull request to release.</li>
+<li>What aifx does: one command-line tool gives every agent the same sign-in, skills, and tools.</li>
+<li>aifx merges six configuration layers and writes the result into each agent's own configuration.</li>
+<li>One skill repository feeds laptop agents, hosted agents, and search. Telemetry, evals, and papercuts return to the skill's owner.</li>
+<li>How the find-skills skill finds a skill for a prompt.</li>
+<li>The path of a usage event from an agent's hook to the pages that show skill use.</li>
+<li>What they measure for each skill, and what each measure is used for.</li>
+<li>A skill's page in Skill Workshop and its three groups of workflows.</li>
+<li>The prompts in an eval suite, and the three setups they test a skill change in.</li>
+<li>Share of blind comparisons won by the answer produced with the skill, with 95% intervals.</li>
+<li>An installed tool server puts every tool definition and every result into the context window; in code mode the skill calls the tool through aifx and the tool gateway, and the result goes to a file. Token counts are their estimates.</li>
+<li>A papercut that an agent filed in October, shortened.</li>
+<li>The papercut loop. A person acts at the two marked steps.</li>
+</ol>
+
+<p>延伸阅读：<a href="https://agentskills.io/" target="_blank" rel="noopener noreferrer">Agent Skills 规范</a>；<a href="https://blog.cloudflare.com/code-mode/" target="_blank" rel="noopener noreferrer">Cloudflare Code Mode</a>；Uber 的 <a href="https://www.uber.com/us/en/blog/efficient-software-factory/" target="_blank" rel="noopener noreferrer">Efficient Software Factory</a>。</p>
+
+</div></section>
+</main><!-- site:comments:start --><section id="comments" class="comments" aria-label="文章评论"><h2>评论</h2><div class="giscus"></div><p class="comments-status">评论由 GitHub Discussions 提供。</p></section><!-- site:comments:end --><!-- site:comment-scripts:start --><script src="./comments-config.js?v=2"></script><script src="./comments.js?v=6" defer></script><!-- site:comment-scripts:end -->
+<footer class="source-footer">来源：<a href="https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/" target="_blank" rel="noopener noreferrer">Uber Engineering，《How Uber Evals 1 Million Agent Skill Invocations a Month》</a>（2026-11-23）。同一篇文章亦由 <a href="https://x.com/UberEng/status/2125008806249930999" target="_blank" rel="noopener noreferrer">@UberEng</a> 以 <a href="https://x.com/i/article/2120222611070500864" target="_blank" rel="noopener noreferrer">X Article</a> 发布。整理日期：2026-11-28。整理 zwhu。此页为中文结构化摘要，不是全文翻译；文中数字与例子出自原文，未独立核实。</footer>
+<div class="progress" aria-hidden="true"></div>
+<script>
+const size=document.getElementById('size');
+size.addEventListener('click',()=>{const on=document.body.classList.toggle('large');size.setAttribute('aria-pressed',String(on));size.textContent=on?'恢复字号':'放大字号';});
+document.getElementById('print').addEventListener('click',()=>window.print());
+function progress(){const d=document.documentElement;document.querySelector('.progress').style.width=(d.scrollHeight>d.clientHeight?100*d.scrollTop/(d.scrollHeight-d.clientHeight):100)+'%';}
+addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);progress();
+</script>
+<!-- site:analytics:start --><!-- Cloudflare Web Analytics --><script async type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c6667d9ae98e4234bba57cd49d2353f9"}'></script><!-- End Cloudflare Web Analytics --><!-- site:analytics:end --></body>
+</html>
