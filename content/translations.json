@@ -1,5 +1,11 @@
 [
   {
+    "path": "how-uber-evals-agent-skills.html",
+    "title": "Uber 如何评测每月百万次 Agent Skill 调用",
+    "excerpt": "对 Uber Engineering 文章的中文导读：共享技能市场一年内超过 5000 个 skill、单月调用超过 100 万次之后，他们如何做分发、评测、成本控制和持续改进。不是全文翻译。",
+    "labels": ["Uber Engineering", "结构化摘要"]
+  },
+  {
     "path": "top-10-rsi-papers-2026.html",
     "title": "我的 2026 年 RSI 十佳论文",
     "excerpt": "从综述到 harness、训练时机、过拟合、verifier 与基准投毒，梳理 2026 年最值得读的 10 篇递归自我改进（RSI）论文，以及可以带走的实践要点。",

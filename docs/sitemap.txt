@@ -49,6 +49,7 @@ https://zwhu.github.io/blog-issue-9.html
 https://zwhu.github.io/blog-workflow.html
 https://zwhu.github.io/claude-code-review.html
 https://zwhu.github.io/engineers-new-problems.html
+https://zwhu.github.io/how-uber-evals-agent-skills.html
 https://zwhu.github.io/
 https://zwhu.github.io/learn-agent-memory.html
 https://zwhu.github.io/learn-ai-coding-playbook.html
