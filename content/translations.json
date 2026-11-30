@@ -1,5 +1,11 @@
 [
   {
+    "path": "critical-thinking-when-agents-do-the-work.html",
+    "title": "当 Agent 做事时，如何保持批判性思考",
+    "excerpt": "把任务交给 Agent 之后，怎样保留自己的判断？Addy Osmani 从认知卸载谈到认知屈服，分享提出假设、验证结果和保持技能的做法。",
+    "labels": ["Addy Osmani", "英中对照"]
+  },
+  {
     "path": "how-uber-evals-agent-skills.html",
     "title": "Uber 如何评测每月百万次 Agent Skill 调用",
     "excerpt": "对 Uber Engineering 文章的中文导读：共享技能市场一年内超过 5000 个 skill、单月调用超过 100 万次之后，他们如何做分发、评测、成本控制和持续改进。不是全文翻译。",
