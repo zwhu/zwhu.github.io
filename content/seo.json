@@ -99,6 +99,21 @@
         "datePublished": "2026-11-01"
       }
     },
+    "critical-thinking-when-agents-do-the-work.html": {
+      "description": "Addy Osmani 关于使用 Agent 时如何保持批判性思考的全文英中对照翻译，涵盖认知屈服、验证结果、审查交付与保持技能，保留原文插图。",
+      "datePublished": "2026-11-30",
+      "author": {
+        "name": "Addy Osmani",
+        "url": "https://x.com/addyosmani"
+      },
+      "translationOfWork": {
+        "@type": "Article",
+        "name": "Critical thinking when agents do the work",
+        "url": "https://x.com/addyosmani/status/2117512471930167377",
+        "inLanguage": "en",
+        "datePublished": "2026-11-03"
+      }
+    },
     "top-10-rsi-papers-2026.html": {
       "description": "elvis 盘点 2026 年最值得读的 10 篇递归自我改进（RSI）论文的全文中英对照翻译，涵盖 harness、训练时机、过拟合、verifier、基准投毒以及生产与预训练中的实践，保留原文插图。",
       "datePublished": "2026-11-25",
