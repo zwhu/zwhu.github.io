@@ -99,6 +99,22 @@
         "datePublished": "2026-11-01"
       }
     },
+    "effective-context-engineering-for-ai-agents.html": {
+      "description": "Anthropic《AI Agent 的上下文工程实践》全文英中对照翻译，介绍注意力预算、按需检索、上下文压缩、结构化笔记和子 Agent，保留原文插图。",
+      "datePublished": "2026-12-01",
+      "author": {
+        "@type": "Organization",
+        "name": "Anthropic Applied AI",
+        "url": "https://www.anthropic.com/engineering"
+      },
+      "translationOfWork": {
+        "@type": "Article",
+        "name": "Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+        "inLanguage": "en",
+        "datePublished": "2025-09-29"
+      }
+    },
     "critical-thinking-when-agents-do-the-work.html": {
       "description": "Addy Osmani 关于使用 Agent 时如何保持批判性思考的全文英中对照翻译，涵盖认知屈服、验证结果、审查交付与保持技能，保留原文插图。",
       "datePublished": "2026-11-30",
