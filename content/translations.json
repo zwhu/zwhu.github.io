@@ -1,5 +1,11 @@
 [
   {
+    "path": "effective-context-engineering-for-ai-agents.html",
+    "title": "AI Agent 的上下文工程实践",
+    "excerpt": "Anthropic 解释为什么上下文越多不一定越好，以及如何设计提示词和工具、按需检索信息，并通过压缩、笔记和子 Agent 支撑长程任务。",
+    "labels": ["Anthropic", "英中对照"]
+  },
+  {
     "path": "critical-thinking-when-agents-do-the-work.html",
     "title": "当 Agent 做事时，如何保持批判性思考",
     "excerpt": "把任务交给 Agent 之后，怎样保留自己的判断？Addy Osmani 从认知卸载谈到认知屈服，分享提出假设、验证结果和保持技能的做法。",
