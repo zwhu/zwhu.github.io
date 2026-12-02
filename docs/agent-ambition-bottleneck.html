@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>你敢定多大的目标，决定了 Agent 能走多远 · 全文对照翻译</title>
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./translation.css?v=20261103">
+<link rel="stylesheet" href="./archive.css"><link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<!-- SEO:start -->
+<meta name="description" content="Addy Osmani《你敢定多大的目标，决定了 Agent 能走多远》全文英中对照翻译，讨论从 2 倍到 100 倍的目标，以及验证、决策和叫停实验时遇到的瓶颈。">
+<link rel="canonical" href="https://zwhu.github.io/agent-ambition-bottleneck.html">
+<meta name="author" content="Addy Osmani">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zwhu 的技术博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="你敢定多大的目标，决定了 Agent 能走多远 · 全文对照翻译">
+<meta property="og:description" content="Addy Osmani《你敢定多大的目标，决定了 Agent 能走多远》全文英中对照翻译，讨论从 2 倍到 100 倍的目标，以及验证、决策和叫停实验时遇到的瓶颈。">
+<meta property="og:url" content="https://zwhu.github.io/agent-ambition-bottleneck.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="你敢定多大的目标，决定了 Agent 能走多远 · 全文对照翻译">
+<meta name="twitter:description" content="Addy Osmani《你敢定多大的目标，决定了 Agent 能走多远》全文英中对照翻译，讨论从 2 倍到 100 倍的目标，以及验证、决策和叫停实验时遇到的瓶颈。">
+<meta name="twitter:site" content="@zwhu__">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zwhu.github.io/#website","url":"https://zwhu.github.io/","name":"zwhu 的技术博客","inLanguage":"zh-CN","publisher":{"@id":"https://zwhu.github.io/#author"}},{"@type":"Person","@id":"https://zwhu.github.io/#author","name":"zwhu","url":"https://zwhu.github.io/about.html","sameAs":["https://github.com/zwhu","https://x.com/zwhu__"]},{"@type":"WebPage","@id":"https://zwhu.github.io/agent-ambition-bottleneck.html#webpage","url":"https://zwhu.github.io/agent-ambition-bottleneck.html","name":"你敢定多大的目标，决定了 Agent 能走多远 · 全文对照翻译","description":"Addy Osmani《你敢定多大的目标，决定了 Agent 能走多远》全文英中对照翻译，讨论从 2 倍到 100 倍的目标，以及验证、决策和叫停实验时遇到的瓶颈。","inLanguage":"zh-CN","isPartOf":{"@id":"https://zwhu.github.io/#website"},"mainEntity":{"@id":"https://zwhu.github.io/agent-ambition-bottleneck.html#article"}},{"@type":"BlogPosting","@id":"https://zwhu.github.io/agent-ambition-bottleneck.html#article","url":"https://zwhu.github.io/agent-ambition-bottleneck.html","headline":"你敢定多大的目标，决定了 Agent 能走多远","description":"Addy Osmani《你敢定多大的目标，决定了 Agent 能走多远》全文英中对照翻译，讨论从 2 倍到 100 倍的目标，以及验证、决策和叫停实验时遇到的瓶颈。","inLanguage":["zh-CN","en"],"mainEntityOfPage":{"@id":"https://zwhu.github.io/agent-ambition-bottleneck.html#webpage"},"author":{"@type":"Person","name":"Addy Osmani","url":"https://x.com/addyosmani"},"publisher":{"@id":"https://zwhu.github.io/#author"},"datePublished":"2026-12-02","translationOfWork":{"@type":"Article","name":"Your Ambition is your Agent's Bottleneck.","url":"https://x.com/addyosmani/status/2128026328871952420","inLanguage":"en","datePublished":"2026-12-02"}}]}</script>
+<!-- SEO:end -->
+</head>
+<body class="translation-page"><!-- site:header:start --><header class="site-header"><a class="brand" href="./index.html">zwhu<span>.</span></a><nav aria-label="主导航"><a href="./index.html#writing">思考</a><a href="./translations.html" aria-current="location">翻译留档</a><a href="./learning.html">交互式学习</a><a href="./about.html">关于</a></nav></header><!-- site:header:end -->
+<section class="translation-header">
+<div class="eyebrow">翻译留档 / 英中对照</div>
+<h1>你敢定多大的目标，决定了 Agent 能走多远</h1>
+<p class="subtitle" lang="en">Your Ambition is your Agent's Bottleneck.</p>
+<div class="meta"><span>作者：Addy Osmani</span><span>原文发布：<time datetime="2026-12-02">2026 年 12 月 2 日</time></span><a href="https://x.com/addyosmani/status/2128026328871952420" target="_blank" rel="noopener noreferrer">在 X 阅读原文 ↗</a></div>
+<div class="notice">英中逐段对照，保留原文引用和插图。翻译：zwhu。</div>
+<div class="toolbar" aria-label="阅读设置">
+  <button id="mode" type="button" aria-pressed="false">只看中文</button>
+  <button id="size" type="button" aria-pressed="false">放大字号</button>
+  <button id="print" type="button">打印 / 保存 PDF</button>
+  <span class="hint">中英对照 · 正文与插图离线可读</span>
+</div>
+<figure class="cover"><a href="./assets/translations/original/a8c0bdfc14dac888.jpg" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/a8c0bdfc14dac888.jpg"><source type="image/webp" srcset="./assets/optimized/a8c0bdfc14dac888-640-q88.webp 640w, ./assets/optimized/a8c0bdfc14dac888-1024-q88.webp 1024w, ./assets/optimized/a8c0bdfc14dac888-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/a8c0bdfc14dac888.jpg" alt="从 2 倍逐级升至 100 倍" width="3000" height="1200" decoding="async" loading="lazy"></picture></a>
+<details class="img-trans"><summary>图中文字 · 中文翻译</summary>
+<p>你敢定多大的目标，决定了 Agent 能走多远。2 倍、5 倍、10 倍、100 倍。每多一个零，就会遇到一个新瓶颈。</p>
+</details></figure>
+</section>
+<main id="content" class="translation-content">
+<div class="columns"><span>ENGLISH / 英文原文</span><span>中文 / 对应译文</span></div>
+
+<section class="pair"><div class="cell en" lang="en">
+<p><strong>The 10-100x more ambitious version of your goals may be more achievable with today's models than you think</strong>. You may be holding yourself back. That's because you need to overcome not just your own but also the model's estimate of its capabilities. If you do, you will rarely be blocked by its ability to do the work; you'll be blocked by the need to verify it, make decisions about it, or kill it. So the essay is mostly about these.</p>
+</div><div class="cell cn">
+<p><strong>用今天的模型，你也许比想象中更有机会做到比原目标大 10 倍、甚至 100 倍的事。</strong>限制你的可能是你自己。你既要跳出自己对模型能力的估计，也要跳出模型对自己的估计。迈过这道坎，卡住你的多半就不再是它做不做得出来，而是你怎么验收、怎么决定要不要上线，以及何时叫停。这篇文章主要谈这三件事。</p>
+</div></section>
+
+<h2 class="section-head" id="engine-and-motor"><span class="en" lang="en">The engine and the motor / </span>从蒸汽机到电动机</h2>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Starting around 1900, US factories began swapping steam engines for electric motors. But many kept the old layout which was line shafts and belts running through the building and multiple floors to keep every machine close to a shaft. Productivity didn't change much!</p>
+</div><div class="cell cn">
+<p>大约从 1900 年起，美国工厂陆续用电动机替代蒸汽机。但许多工厂保留了旧布局：传动轴和皮带穿过整栋厂房，机器分布在好几层，每台都得挨着一根传动轴。结果，生产率没什么变化！</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>It wasn't until the 1920s that factories were widely built around the motor (one per machine), single stories, and layouts designed for the workflow. The economic historian Paul David uses this example in his 1990 paper The Dynamo and the Computer to explain why computers were also failing to turn up in productivity stats.</p>
+</div><div class="cell cn">
+<p>直到 20 世纪 20 年代，工厂才普遍按电动机的特点重新设计：每台机器配一台电机，厂房改为单层，机器按工序摆放。经济史学家保罗·戴维（Paul David）在 1990 年的论文《发电机与计算机》（The Dynamo and the Computer）里用这个例子解释，为什么计算机的作用同样迟迟没有体现在生产率统计上。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a href="./assets/translations/original/6c87a84449aa6c8a.jpg" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/6c87a84449aa6c8a.jpg"><source type="image/webp" srcset="./assets/optimized/6c87a84449aa6c8a-640-q88.webp 640w, ./assets/optimized/6c87a84449aa6c8a-1024-q88.webp 1024w, ./assets/optimized/6c87a84449aa6c8a-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/6c87a84449aa6c8a.jpg" alt="An electric motor replacing a steam engine without changing the line shaft or belts" width="1760" height="1166" decoding="async" loading="lazy"></picture></a></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a href="./assets/translations/original/6c87a84449aa6c8a.jpg" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/6c87a84449aa6c8a.jpg"><source type="image/webp" srcset="./assets/optimized/6c87a84449aa6c8a-640-q88.webp 640w, ./assets/optimized/6c87a84449aa6c8a-1024-q88.webp 1024w, ./assets/optimized/6c87a84449aa6c8a-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/6c87a84449aa6c8a.jpg" alt="电机取代蒸汽机，传动轴和皮带沿用旧布局" width="1760" height="1166" decoding="async" loading="lazy"></picture></a>
+<details class="img-trans"><summary>图中文字 · 中文翻译</summary>
+<p>蒸汽机（已拆除）；电动机；旧传动轴和皮带。大约在 1900 年，蒸汽机撤了，电动机装上了，传动轴、皮带和楼层都没变。</p>
+</details></figure>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>If you put a new motor in the same building as the old engine, you get the same old results.</p>
+</div><div class="cell cn">
+<p>把新电机装进旧厂房，得到的还是老结果。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>The common take is about process. David's explanation is partly economic: it often didn't pay to replace a plant that still worked. The factory owners weren't stupid. But I think there's a lesson about courage here for us, because trying a new design now costs far less than rebuilding a factory. Swapping the engine still feels like the obvious choice, and a completely new design still feels unreasonable. Every week, I see teams do the same with agents: "We'll get a 3x speedup, this is going to take 30 days instead of 90." They keep the same plan, same three features, but faster. They give the agent the same small task they'd give an intern, and judge it by its performance on that.</p>
+</div><div class="cell cn">
+<p>通常人们会说，问题在流程。戴维也给出了经济上的解释：一座工厂还能运转，换掉它往往不划算，厂主并不傻。但我觉得，这个例子今天也提醒我们要敢试，因为试一种新设计远比重建工厂便宜。即便如此，只换掉发动机仍像是理所当然的选择，重新设计整座工厂却依然让人觉得太冒进。我每周都看到团队这样用 Agent：“我们能提速三倍，原来要 90 天，现在 30 天就够了。”计划没变，还是那三项功能，只是做快一点。团队把原本会交给实习生的小任务交给 Agent，然后凭这点表现判断它的能力。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Astro Teller, who runs X, Alphabet's moonshot factory, has been saying for years that a 10x improvement is often easier than a 10% one. A 10% improvement is in the same framework, but a 10x is a different framework. There was a time when this was advice for a few moonshot teams. It's now normal for any team building a product. So the essay says plainly: be more ambitious than feels reasonable with agents. Often, you can get the 10x or 100x version of your goal with today's models, but both you and the model think it won't work. We'll explore why and what you have to build to make sure it doesn't end up as scaled-up slop.</p>
+</div><div class="cell cn">
+<p>Alphabet 的创新实验室 X 由阿斯特罗·特勒（Astro Teller）领导。多年来，特勒一直说，把事情做好 10 倍，往往比改进 10% 更容易。改进 10% 是在原有框架里做优化；要做到 10 倍，就得换一套做法。这话以前是说给少数做突破性项目的团队听的，现在适用于任何做产品的团队。我的建议很直接：用 Agent 时，目标可以定得比你觉得合理的还要大。现有模型常常就能帮你做到原目标的 10 倍、甚至 100 倍，只是你和模型都觉得不可能。接下来我们看看为什么，以及要建立哪些机制，才不会把低质产出的规模也一起放大。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>10x production is easy these days, but I'd say 10x validated production is the goal now. By validation, I mean doing well on three things: verifying that the work is right, deciding whether it's worth shipping and killing it when it isn't. colleague Felix Rieseberg's essay, <a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/" target="_blank" rel="noopener noreferrer">How to be more ambitious: A tutorial for humans with models</a>)</p>
+</div><div class="cell cn">
+<p>现在把产出提高到 10 倍并不难。我认为，该追求的是把通过验收的产出提高到 10 倍。这里的验收包括三件事：验证结果是否正确，判断值不值得上线，不值得就砍掉。（同事 Felix Rieseberg 的文章：<a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/" target="_blank" rel="noopener noreferrer">《如何把目标定得更大：给使用模型的人类的教程》</a>。）</p>
+</div></section>
+
+<h2 class="section-head" id="limiting-factor"><span class="en" lang="en">You're usually the limiting factor / </span>卡住 Agent 的通常是你自己</h2>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>There's a pattern I've seen dozens of times. Someone asks an agent to do something small, benign and bounded. The agent does well, so they feel good and ask it to do another small, benign task. Six months later, they describe the agent as "good for small stuff." <strong>Your agent is only 'good for small stuff' because that's all you've asked it to do.</strong></p>
+</div><div class="cell cn">
+<p>有一种情况我见过几十次：有人交给 Agent 一件简单、无害、范围明确的小事。Agent 做得不错，他们很满意，又交给它另一件类似的小事。半年后，他们说 Agent「擅长做些小事」。<strong>Agent 之所以只「擅长做些小事」，是因为你只让它做过这些事。</strong></p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>We tend to hobble our agents by being under ambitious with the tasks we give them. <strong>The job we give an agent is the ceiling for what we can discover about its ability.</strong> If we only ever ask for something small, we won't discover the ability to build the more ambitious features or products. If we don't try to discover that ability, it looks like it doesn't exist.</p>
+</div><div class="cell cn">
+<p>给 Agent 的任务太保守，我们自己就把它的能力限制住了。<strong>你让 Agent 做到哪一步，决定了你最多能发现它有多大能耐。</strong>如果你交给它的总是小事，就不会发现它也能做更大的功能或产品。你不去试，这种能力看起来就像不存在。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a href="./assets/translations/original/c4177eebe7d178e8.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/c4177eebe7d178e8.png"><source type="image/webp" srcset="./assets/optimized/c4177eebe7d178e8-640-q88.webp 640w, ./assets/optimized/c4177eebe7d178e8-1024-q88.webp 1024w, ./assets/optimized/c4177eebe7d178e8-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/c4177eebe7d178e8.png" alt="Two views of what an agent can do, depending on the scope of the task" width="1760" height="1206" decoding="async" loading="lazy"></picture></a></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a href="./assets/translations/original/c4177eebe7d178e8.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/c4177eebe7d178e8.png"><source type="image/webp" srcset="./assets/optimized/c4177eebe7d178e8-640-q88.webp 640w, ./assets/optimized/c4177eebe7d178e8-1024-q88.webp 1024w, ./assets/optimized/c4177eebe7d178e8-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/c4177eebe7d178e8.png" alt="两种任务范围下，人能发现的 Agent 能力不同" width="1760" height="1206" decoding="async" loading="lazy"></picture></a>
+<details class="img-trans"><summary>图中文字 · 中文翻译</summary>
+<p>小事做得好／按超级智能来布置任务。两侧的能力层级都是：小任务 → 功能 → 产品 → 业务。图中也区分了你交给它的任务和你实际发现的能力。你交给 Agent 的任务范围，决定了你最多能发现它有多大能耐。</p>
+</details></figure>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Pretend your agent is a superintelligence. It doesn't matter if you believe it's true, just run that superintelligent version of the task. If you assume they have super intelligence (whether you believe that or not), more often than not they can surprise you at what they can complete.</p>
+</div><div class="cell cn">
+<p>先假设你的 Agent 是超级智能。信不信无所谓，按这个假设给它布置一次任务就行。只要你敢这么试，不管你信不信，它多半能做出让你意外的东西。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>The model's own estimates are another thing to watch out for. Models learned what work is from humans, so at times they just recite our memory of how long things take. The same inheritance makes models modest about scope. Sometimes it's an intelligent thing to do, but often it's just the reflex of cautious humans who wrote the texts they learned from. You should push models further than even they might suggest they can go. So there are two estimates to get past both yours and the model's. Give the agent the bigger goal, guardrails, and a clear definition of done. Don't script the steps. Let a real thought out check help decide.</p>
+</div><div class="cell cn">
+<p>也别太相信模型对自己的估计。模型从人类那里学会了什么叫工作，有时只是复述人过去做这事花了多久。它对任务范围的判断也继承了这种保守。有时谨慎是合理的，但很多时候只是复现训练文本里人类的谨慎反应。可以把模型推到它自己都觉得够不着的地方。要跨过两道估计：你的估计，以及模型的估计。给 Agent 一个更大的目标，划清边界，说明做到什么算完成。别预先写好每一步，让事先认真设计的检查来帮你判断。</p>
+</div></section>
+
+<h2 class="section-head" id="slop-scales"><span class="en" lang="en">Slop also scales / </span>低质产出也会成倍增长</h2>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>This subject is awkwardly symmetric: any factor that reduces the cost of getting things right also reduces the cost of getting things wrong - and, actually, more than reduces it, because no one is validating anything. There is plenty of evidence that slop is now 1000x cheaper to build than it was two years ago.</p>
+</div><div class="cell cn">
+<p>这件事有个让人不太舒服的对称性：降低把事情做对的成本，也会降低把事情做错的成本。后者甚至降得更多，因为根本没人在验收。有不少迹象表明，现在制造低质产出的成本只有两年前的千分之一。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Ambition sets the target you're after and verification helps the agent know how well its reached it.</p>
+</div><div class="cell cn">
+<p>目标定多大，取决于你想做到哪一步；验证则让 Agent 知道自己做到了几分。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>In fact, we've seen this before. It was some decades after the invention of the printing press that books became cheap, but it took the same amount of time for confident gibberish to also become cheap. And then it took another couple centuries to build the infrastructure for validating good books (editors, trustworthy publishers, eventually peer-reviewed scientific publications) — the bottleneck moved from production to validation.</p>
+</div><div class="cell cn">
+<p>历史上早有先例。印刷机发明后，过了几十年，书才变得便宜。但印一本信口开河的书，也同样便宜了。此后又过了几个世纪，才逐渐形成辨别好书的一套机制：有编辑把关，有信誉良好的出版社，后来还有经过同行评审的科学出版物。瓶颈从生产转移到了验证。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a href="./assets/translations/original/38d003c88994a629.jpg" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/38d003c88994a629.jpg"><source type="image/webp" srcset="./assets/optimized/38d003c88994a629-640-q88.webp 640w, ./assets/optimized/38d003c88994a629-1024-q88.webp 1024w, ./assets/optimized/38d003c88994a629-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/38d003c88994a629.jpg" alt="Timeline showing the gap between printing books cheaply and validating them" width="1760" height="1084" decoding="async" loading="lazy"></picture></a></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a href="./assets/translations/original/38d003c88994a629.jpg" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/38d003c88994a629.jpg"><source type="image/webp" srcset="./assets/optimized/38d003c88994a629-640-q88.webp 640w, ./assets/optimized/38d003c88994a629-1024-q88.webp 1024w, ./assets/optimized/38d003c88994a629-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/38d003c88994a629.jpg" alt="廉价印书与验证书籍之间的时间差" width="1760" height="1084" decoding="async" loading="lazy"></picture></a>
+<details class="img-trans"><summary>图中文字 · 中文翻译</summary>
+<p>印刷机 → 印出书 → 验证书。印刷机问世后几十年，书就变得便宜了；要建立验证书籍的机制，又过了几个世纪。</p>
+</details></figure>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>For product teams, validation means more than the tests passing:</p>
+</div><div class="cell cn">
+<p>对产品团队来说，验收远不只看测试有没有通过：</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a href="./assets/translations/original/cfe8614e4de7302f.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/cfe8614e4de7302f.png"><source type="image/webp" srcset="./assets/optimized/cfe8614e4de7302f-640-q88.webp 640w, ./assets/optimized/cfe8614e4de7302f-1024-q88.webp 1024w, ./assets/optimized/cfe8614e4de7302f-1300-q88.webp 1300w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/cfe8614e4de7302f.png" alt="Four layers of product validation" width="1300" height="504" decoding="async" loading="lazy"></picture></a></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a href="./assets/translations/original/cfe8614e4de7302f.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/cfe8614e4de7302f.png"><source type="image/webp" srcset="./assets/optimized/cfe8614e4de7302f-640-q88.webp 640w, ./assets/optimized/cfe8614e4de7302f-1024-q88.webp 1024w, ./assets/optimized/cfe8614e4de7302f-1300-q88.webp 1300w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/cfe8614e4de7302f.png" alt="产品验收的四个层面" width="1300" height="504" decoding="async" loading="lazy"></picture></a>
+<details class="img-trans"><summary>图中文字 · 中文翻译</summary>
+<p><strong>自动拦截：</strong>测试、评测、类型系统、视觉差异对比、性能预算。</p>
+<p><strong>安全地让用户接触变更：</strong>预览环境、功能开关、分阶段上线、紧急关闭开关。</p>
+<p><strong>真实反馈：</strong>可信的遥测数据，从上线到收集真实用户反馈的周期要短。</p>
+<p><strong>先写下规格：</strong>动手前就约定什么算「好」；团队通常会跳过这一步。</p>
+</details></figure>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Many of the "AI just produces slop" complaints I hear are from orgs who don't have a spec for what "good" is, so there's nothing to check the result against and the model guesses.</p>
+</div><div class="cell cn">
+<p>我听到不少团队抱怨「AI 只会生产垃圾」，但这些团队往往没有写下什么样才算「好」。结果没有可供核对的标准，模型只能猜。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>If an agent wrote fifty reasonable-looking features for you, how many of those would you be able to ship to production this Friday and say "this is my product, I stand by it"? Not fifty. That's your real velocity.</p>
+</div><div class="cell cn">
+<p>假如 Agent 给你写了 50 个看起来像样的功能，这周五你能把其中多少个发到生产环境，并说「这是我的产品，我对它负责」？不会是 50 个。能发出去的数量，才是你的实际交付速度。</p>
+</div></section>
+
+<h2 class="section-head" id="multiplier-ladder"><span class="en" lang="en">The ladder: 2x, 5x, 10x, 100x / </span>四个台阶：2 倍、5 倍、10 倍、100 倍</h2>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>When I get asked how to be more ambitious, I ask the person to choose a multiplier. Not as a productivity statement, but as a question: if this was 2x, 5x, 10x or 100x cheaper to make, what would I do? What is helpful about using multipliers is that they break at different points.</p>
+</div><div class="cell cn">
+<p>有人问我怎样把目标定得更大，我会请对方选一个倍数。别把它当作生产率指标，拿它问一个问题：如果做这件事的成本降到原来的二分之一、五分之一、十分之一或百分之一，我会怎么做？用倍数提问的好处是，每一档卡住你的地方都不同。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a href="./assets/translations/original/262debfb4da5058c.jpg" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/262debfb4da5058c.jpg"><source type="image/webp" srcset="./assets/optimized/262debfb4da5058c-640-q88.webp 640w, ./assets/optimized/262debfb4da5058c-1024-q88.webp 1024w, ./assets/optimized/262debfb4da5058c-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/262debfb4da5058c.jpg" alt="Tools, process, verification and decisions at 2x, 5x, 10x and 100x" width="1760" height="1096" decoding="async" loading="lazy"></picture></a></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a href="./assets/translations/original/262debfb4da5058c.jpg" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/262debfb4da5058c.jpg"><source type="image/webp" srcset="./assets/optimized/262debfb4da5058c-640-q88.webp 640w, ./assets/optimized/262debfb4da5058c-1024-q88.webp 1024w, ./assets/optimized/262debfb4da5058c-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/262debfb4da5058c.jpg" alt="各档倍数对应的瓶颈，从工具到决策" width="1760" height="1096" decoding="async" loading="lazy"></picture></a>
+<details class="img-trans"><summary>图中文字 · 中文翻译</summary>
+<p>每一档会卡在哪里：2 倍，工具；5 倍，流程；10 倍，验证；100 倍，决策。</p>
+</details></figure>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>You can't get to 5x if you just double down on the 2x approach. You have to change something. What that something is is a sign of where the bottleneck actually is.</p>
+</div><div class="cell cn">
+<p>把 2 倍的做法再加把劲，做不到 5 倍。你必须重新调整某个环节；需要调整的地方，就是瓶颈所在。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a href="./assets/translations/original/fc41222a0a02ad50.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/fc41222a0a02ad50.png"><source type="image/webp" srcset="./assets/optimized/fc41222a0a02ad50-640-q88.webp 640w, ./assets/optimized/fc41222a0a02ad50-1024-q88.webp 1024w, ./assets/optimized/fc41222a0a02ad50-1186-q88.webp 1186w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/fc41222a0a02ad50.png" alt="Four multipliers, the changes each requires, and questions to ask" width="1186" height="1158" decoding="async" loading="lazy"></picture></a></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a href="./assets/translations/original/fc41222a0a02ad50.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/fc41222a0a02ad50.png"><source type="image/webp" srcset="./assets/optimized/fc41222a0a02ad50-640-q88.webp 640w, ./assets/optimized/fc41222a0a02ad50-1024-q88.webp 1024w, ./assets/optimized/fc41222a0a02ad50-1186-q88.webp 1186w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/fc41222a0a02ad50.png" alt="四个量级的做法、瓶颈和提问" width="1186" height="1158" decoding="async" loading="lazy"></picture></a>
+<details class="img-trans"><summary>图中文字 · 中文翻译</summary>
+<p><strong>2 倍：</strong>同一件事做得更快。Agent 做你原本会做的事。要换工具；瓶颈从写代码转向审查。问：「我能把什么交给 Agent？」</p>
+<p><strong>5 倍：</strong>换一种做法。几条线并行，不等交接。要改流程；瓶颈从审查转向协调。问：「我正在等什么？」</p>
+<p><strong>10 倍：</strong>做不同的事。接下来做 10 项功能而不是 3 项；用几周完成一季度的路线图。要改验证方式；瓶颈从协调转向验证。问：「如果实现成本只有十分之一，我们会做什么？」</p>
+<p><strong>100 倍：</strong>问不同的问题。做 20 次实验而不是争论一次；做那款一直拿不准的产品，或再做一款新产品。要改决策方式；瓶颈从验证转向判断和品味。问：「如果试错几乎免费，我们会试什么？」</p>
+</details></figure>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>The bottleneck column is really a plot of the next few years of software. Two rows line up with Felix's framing: 2x (doing the same thing faster) is his Speed, and 100x (asking different questions) is close to his Range.</p>
+</div><div class="cell cn">
+<p>表里「瓶颈转向哪里」这一列，几乎画出了软件行业未来几年的走向。两行和 Felix 的说法对应：2 倍（同一件事做得更快）对应 Speed（速度），100 倍（换一批问题来问）接近 Range（能做的事有多广）。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p><strong>Every zero is a new bottleneck to go hunt. Ambition is the habit of finding the bottleneck.</strong></p>
+</div><div class="cell cn">
+<p><strong>每多一个零，就得找出一个新的瓶颈。敢把目标定大，就是养成追着瓶颈找的习惯。</strong></p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>A few takeaways from the table above:</p>
+</div><div class="cell cn">
+<p>从上面这张表，可以看出几点：</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<ul>
+<li>Most people I talk to are at 2x but they think they're at 10x. I don't mean this as a criticism. 2x is real and important, and that's where everyone starts. But if a team is at 2x but thinks they're at 10x, they'll never build the verification needed to be at 10x, then conclude that AI just produces slop.</li>
+<li>Start with the hardest version you can check. You can skip rungs, but you can't skip the checks. A team that jumps straight to twenty experiments but doesn't have a way to coordinate them will get eaten alive by coordination problems. A team that tries 10x but doesn't have automated validation will get eaten alive by review problems.</li>
+<li>The top two rows are the product world. 2x and 5x are just a faster pair of hands. At 10x, the plan changes. At 100x, the company changes. It's a product problem, not an engineering problem.</li>
+</ul>
+</div><div class="cell cn">
+<ul>
+<li>我聊过的大多数人实际上处在 2 倍，却觉得自己已经到了 10 倍。这不是批评。2 倍是真实而重要的进步，也是大家的起点。但如果一个团队以为自己已经到了 10 倍，就不会去补上这一档需要的验证机制，最后只会得出「AI 只会生产垃圾」的结论。</li>
+<li>先做你能验收的最难版本。台阶可以跳，检查不能省。团队一下子做 20 个实验，却没有办法协调，最后会被协调工作拖垮。想做到 10 倍却没有自动化验收，也会被审查拖垮。</li>
+<li>更高的两档属于产品范畴。2 倍和 5 倍相当于多了一双更快的手。到了 10 倍，计划会变；到了 100 倍，公司本身会变。这时要解决的是产品问题，单靠工程提速不够。</li>
+</ul>
+</div></section>
+
+<h2 class="section-head" id="why-not-tomorrow"><span class="en" lang="en">Why not tomorrow? / </span>为什么不能明天做完？</h2>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>When people talk about ambitious things, it usually translates to a "respectable" discount. "With AI, we can build this in 30 days instead of 90." Everyone nods. It sounds ambitious, but it's usually a 3x efficiency gain on a human-typing approach, and nobody questions why it can't be done in three days.</p>
+</div><div class="cell cn">
+<p>大家说要定个大胆的目标，通常只是给工期打个「像样」的折扣。「有了 AI，原来 90 天的项目，现在 30 天就能做完。」大家纷纷点头。这听起来大胆，其实只是把以人手写代码为基准的做法提速了三倍，没人追问为什么不能三天搞定。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Estimates are a recollection of the past. Everything you've ever heard about "how long something takes" is a series of stories based on how many sprints it took to do the same thing before, which were based on how long it takes a human to type. But if implementation costs go down, your estimates don't update automatically; they just get discounted.</p>
+</div><div class="cell cn">
+<p>估时靠的是过去的经验。你听过的「这件事要多久」，都来自从前类似的事做了几个迭代，而那些迭代又取决于人写代码的速度。如果实现成本降了，估时并不会自动跟着变，大家只是按原来的时间打个折。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Here's an exercise you can use on any individual estimate. Take the estimate and divide by 30: three months becomes three days, three weeks becomes tomorrow. Don't commit to this estimate, instead ask yourself "what would it take to make this happen by (date)?" Write down all the answers, and notice that they fall into three categories:</p>
+</div><div class="cell cn">
+<p>可以拿任意一项估时来做个练习：把它除以 30，三个月变成三天，三周差不多就变成明天。别把这个结果当成承诺，先问：「要在那天做完，需要满足哪些条件？」把答案都写下来，你会发现它们分成三类：</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a href="./assets/translations/original/cf315f2c3faa8263.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/cf315f2c3faa8263.png"><source type="image/webp" srcset="./assets/optimized/cf315f2c3faa8263-640-q88.webp 640w, ./assets/optimized/cf315f2c3faa8263-1024-q88.webp 1024w, ./assets/optimized/cf315f2c3faa8263-1318-q88.webp 1318w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/cf315f2c3faa8263.png" alt="Three kinds of constraints exposed by dividing an estimate by 30" width="1318" height="638" decoding="async" loading="lazy"></picture></a></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a href="./assets/translations/original/cf315f2c3faa8263.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/cf315f2c3faa8263.png"><source type="image/webp" srcset="./assets/optimized/cf315f2c3faa8263-640-q88.webp 640w, ./assets/optimized/cf315f2c3faa8263-1024-q88.webp 1024w, ./assets/optimized/cf315f2c3faa8263-1318-q88.webp 1318w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/cf315f2c3faa8263.png" alt="把估时除以 30 后暴露出的三类约束" width="1318" height="638" decoding="async" loading="lazy"></picture></a>
+<details class="img-trans"><summary>图中文字 · 中文翻译</summary>
+<p><strong>真实约束：</strong>「法务必须审查」「迁移得跑 40 小时」「企业客户得提前两周收到通知」。这些就是你实际要做的事，今天就开始并行处理，不用等实现。</p>
+<p><strong>沿用的约束：</strong>「我们一向先做设计评审」「QA 要一周」「这是一个迭代的工作量」「Agent 说要一周」。逐项追问是否还有必要，许多是按人手开发的速度定的，现在已经不再成立。</p>
+<p><strong>验证约束：</strong>「我们不知道它有没有用」「没人能在一天内审完这么多」。优先在这里投入，它才是真正的速度上限。</p>
+</details></figure>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Let's take a very boring example: adding SSO to support enterprise customers. The project is scoped for a quarter. Divided by 30, it's clear that the development portion isn't the constraint - an agent can have a working integration with a test IdP in a day. The real constraints are security review and coordination with your enterprise customers' IT admins. You can start on those today. The assumed constraint is a two-round design doc process, designed for a feature you couldn't prototype. The missing verification is automated tests against real IdP sandboxes. It might take two weeks instead of three days, but it definitely isn't a quarter, and now you know why.</p>
+</div><div class="cell cn">
+<p>举个很普通的例子：加上 SSO，支持企业客户。计划给了一个季度。除以 30 之后，你会发现开发并没有卡住工期：Agent 一天就能和测试身份提供方（IdP）完成可运行的集成。真正的限制是安全审查和企业客户 IT 管理员的配合，这些今天就能开始。两轮设计文档评审属于沿用的约束，当初需要它，是因为没法先做原型。缺的是针对真实 IdP 沙箱的自动化测试。也许最后要两周，没法三天做完，但肯定用不了一个季度，现在你也知道时间花在哪了。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>The Empire State Building took about thirteen months to build. In fact, the steel framework went up several floors a week. That wasn't because of some super-human engineering feat; it was because the entire project was designed for speed. Materials were carefully timed to arrive on-site when they were needed. Components were pre-cut and designed for a fast assembly. Work was coordinated so that workers weren't waiting on each other. <strong>Speed was a property of the plan, not of the people.</strong></p>
+</div><div class="cell cn">
+<p>帝国大厦用了大约 13 个月建成，钢结构每周能搭好几层。靠的并非什么超人的工程壮举，而是整个项目从一开始就按最快能怎么建来安排。材料准时进场，构件提前切好，便于快速组装，各道工序彼此衔接，工人不用互相等。<strong>速度来自计划怎么排，不是人干得有多快。</strong></p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a href="./assets/translations/original/a519dfa22ec5a342.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/a519dfa22ec5a342.png"><source type="image/webp" srcset="./assets/optimized/a519dfa22ec5a342-640-q88.webp 640w, ./assets/optimized/a519dfa22ec5a342-1024-q88.webp 1024w, ./assets/optimized/a519dfa22ec5a342-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/a519dfa22ec5a342.png" alt="The Empire State Building rises several floors a week as steel arrives on schedule" width="1760" height="1206" decoding="async" loading="lazy"></picture></a></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a href="./assets/translations/original/a519dfa22ec5a342.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/a519dfa22ec5a342.png"><source type="image/webp" srcset="./assets/optimized/a519dfa22ec5a342-640-q88.webp 640w, ./assets/optimized/a519dfa22ec5a342-1024-q88.webp 1024w, ./assets/optimized/a519dfa22ec5a342-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/a519dfa22ec5a342.png" alt="钢材准时到场，帝国大厦每周能搭好几层" width="1760" height="1206" decoding="async" loading="lazy"></picture></a>
+<details class="img-trans"><summary>图中文字 · 中文翻译</summary>
+<p>每周几层；钢材按时到场。帝国大厦用了约 13 个月建成，材料在需要时准时到场。</p>
+</details></figure>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>A few caveats. First, don't see this as a commitment; it's an experiment. Try the "tomorrow" version under the radar. At minimum, it will show you where the three weeks of work was. It's better than you can hope for with most estimates. Second, remember that speed matters because of what it means. If you can ship in a day instead of a month, you'll have a month of real users, not a month of speculating.</p>
+</div><div class="cell cn">
+<p>有两点要留意。第一，把它当实验，别当承诺。先别声张，自己试试「明天做完」的版本。至少你会知道原来那三周都花在了哪儿，这已经比大多数估时给你的信息更多。第二，快的价值在于它换来了什么。如果一天就能上线，不用等一个月，你就能多一个月观察真实用户，少一个月靠猜。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Speed isn't the point. It gets you evidence sooner, so you can decide sooner what to keep and what to kill.</p>
+</div><div class="cell cn">
+<p>提速的用处是更早拿到证据，更早决定哪些值得留下，哪些该砍掉。</p>
+</div></section>
+
+<h2 class="section-head" id="clear-the-backlog"><span class="en" lang="en">Product ambition 1: Clear out your agreed-upon backlog / </span>产品目标一：清掉已经排定的待办</h2>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>All product teams have a backlog. The backlog is a prioritized list of items that have been specified, estimated, and agreed upon. Your backlog is a list of things you already decided were worth doing, and then didn't. It was a capacity issue, and that capacity changed.</p>
+</div><div class="cell cn">
+<p>每个产品团队都有待办清单。上面的事项已经写过需求、估过时、达成一致，还排好了优先级。这些事你早就认定值得做，却一直没做。原来是人手和时间不够，现在情况变了。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Instead of asking "which three can we do next?", the ambitious question is "what would it take to ship the top fifty items on our backlog in a month?" Once you really think about it, you'll see a lot of things that stand in the way of next month's top fifty. Fifty code reviews. Vague specifications ("improve onboarding"). Conflicting requirements. Customers who can't absorb fifty changes. None of these are "write the code."</p>
+</div><div class="cell cn">
+<p>下次别问「接下来挑哪三项做？」，试着问「要在一个月内发布待办里排在前 50 的事项，得满足哪些条件？」认真想一遍，你会看到不少障碍：50 次代码审查，含糊的需求（比如「改善新手引导」），互相冲突的要求，还有消化不了 50 项变化的客户。这里卡住你的，没有一项是「写代码」。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a href="./assets/translations/original/55bca257ef09e905.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/55bca257ef09e905.png"><source type="image/webp" srcset="./assets/optimized/55bca257ef09e905-640-q88.webp 640w, ./assets/optimized/55bca257ef09e905-1024-q88.webp 1024w, ./assets/optimized/55bca257ef09e905-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/55bca257ef09e905.png" alt="A four-quadrant backlog matrix by risk and ease of verification" width="1760" height="1116" decoding="async" loading="lazy"></picture></a></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a href="./assets/translations/original/55bca257ef09e905.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/55bca257ef09e905.png"><source type="image/webp" srcset="./assets/optimized/55bca257ef09e905-640-q88.webp 640w, ./assets/optimized/55bca257ef09e905-1024-q88.webp 1024w, ./assets/optimized/55bca257ef09e905-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/55bca257ef09e905.png" alt="按风险和验证难度划分的待办矩阵" width="1760" height="1116" decoding="async" loading="lazy"></picture></a>
+<details class="img-trans"><summary>图中文字 · 中文翻译</summary>
+<p>按风险和验证难度整理待办：低风险、易验证的批量做；低风险、难验证的小范围上线并观察；高风险、易验证的要审查证据；高风险、难验证的要留出人的时间。</p>
+</details></figure>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Try organizing your backlog by priority, but also by risk and verification.</p>
+</div><div class="cell cn">
+<p>整理待办清单时，除了优先级，也按风险和验证难度分一分。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a href="./assets/translations/original/1957feab18df1aee.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/1957feab18df1aee.png"><source type="image/webp" srcset="./assets/optimized/1957feab18df1aee-640-q88.webp 640w, ./assets/optimized/1957feab18df1aee-1024-q88.webp 1024w, ./assets/optimized/1957feab18df1aee-1312-q88.webp 1312w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/1957feab18df1aee.png" alt="How to handle backlog items in each risk and verification quadrant" width="1312" height="566" decoding="async" loading="lazy"></picture></a></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a href="./assets/translations/original/1957feab18df1aee.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/1957feab18df1aee.png"><source type="image/webp" srcset="./assets/optimized/1957feab18df1aee-640-q88.webp 640w, ./assets/optimized/1957feab18df1aee-1024-q88.webp 1024w, ./assets/optimized/1957feab18df1aee-1312-q88.webp 1312w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/1957feab18df1aee.png" alt="待办矩阵的四类处理办法" width="1312" height="566" decoding="async" loading="lazy"></picture></a>
+<details class="img-trans"><summary>图中文字 · 中文翻译</summary>
+<p><strong>低风险、易验证：</strong>批量做。比如小毛病、文案修改、无障碍问题、轻量性能优化。交给 Agent 实现，经自动检查后用功能开关上线，不用开会。</p>
+<p><strong>低风险、难验证：</strong>先向少量用户发布，观察后决定保留还是回滚。</p>
+<p><strong>高风险、易验证：</strong>交给 Agent 实现，再亲自核对证据，如测试结果、影子运行和指标。</p>
+<p><strong>高风险、难验证：</strong>定价、核心用户体验，以及用户交付给你、需要信任的事。这些才是真正的产品工作，把人的时间用在这里。</p>
+</details></figure>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>So much of the backlog is the top left. Teams often go years without working on it because it feels too small to bring up in sprint planning. Many companies try to make up for it with a yearly "fixit week". But with agents and good verification you can make this a nightly habit. The point isn't to ship 50 things for the sake of it. It's to let good verification carry the 45 routine ones, so your judgment goes to the 5 that need it.</p>
+</div><div class="cell cn">
+<p>大量待办都落在左上角。团队觉得这些事太小，不值得在迭代计划会上提，结果一搁就是几年。很多公司为此每年安排一次「修修补补周」。有了 Agent 和可靠的验证，你可以每天晚上处理一批。无须凑满 50 项；把 45 项常规改动交给可靠的验证机制，把自己的判断用在真正需要人的那 5 项上。</p>
+</div></section>
+
+<h2 class="section-head" id="experiment-funnel"><span class="en" lang="en">Product ambition 2: Experiment 20 times, don't argue once / </span>产品目标二：用 20 次实验代替一场争论</h2>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>We've all been here: a meeting to decide on a new onboarding UX, where there are three ideas under consideration. The designer has created two wireframes, and a senior leader has a hard belief in the third. Four meetings over three weeks end with a decision to ship one of the three. The next sprint is spent building that one, and we never find out if the other two ideas would have been better.</p>
+</div><div class="cell cn">
+<p>这种会大家都开过：三套新手引导方案摆在面前，设计师画了两套线框图，一位高管坚信第三套最好。三周里开了四次会，终于决定上线其中一套。下一轮迭代都花在实现这套方案上，剩下两套会不会更好，我们再也无从得知。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>This model made sense when it took a sprint to build a variant. It makes less sense when it takes an afternoon. When build time &lt; meeting time, don't have the meeting.</p>
+</div><div class="cell cn">
+<p>以前，做出一套方案要一个迭代，这样开会还有道理。现在一个下午就够了，继续这么做就不太划算。做出来比开会还快，就别开会了。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>It's embarrassing to learn, but Ronny Kohavi, who ran personalization at Amazon and Microsoft, says that more than half of the changes Amazon tested didn't move the metrics they were trying to move. And these were changes that had already passed the prioritization filter. <a href="https://booking.com/" target="_blank" rel="noopener noreferrer">Booking.com</a> took this level of humility and embedded it in their product culture. As their engineers describe it, they're running over a thousand tests at any given time.</p>
+</div><div class="cell cn">
+<p>这个结果有点让人难堪：曾在 Amazon 和 Microsoft 负责个性化业务的 Ronny Kohavi 说，Amazon 测过的改动里，超过一半没能影响它们要改善的指标。这些改动还都是筛过优先级的。<a href="https://booking.com/" target="_blank" rel="noopener noreferrer">Booking.com</a> 把这种不轻信自己判断的态度变成了产品文化。据工程师介绍，他们在任何时点都有上千个测试在跑。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>But we aren't all <a href="https://booking.com/" target="_blank" rel="noopener noreferrer">Booking.com</a>. In the past, this was a good enough answer. But now that build time is no longer the constraint, the only legitimate objection is "but you probably don't have enough traffic to run twenty different A/B tests". Which is true. So don't. But test in a funnel. Use a cheaper test at each stage:</p>
+</div><div class="cell cn">
+<p>当然，并非每个团队都是 <a href="https://booking.com/" target="_blank" rel="noopener noreferrer">Booking.com</a>。过去，这个理由就够了。现在实现时间不再是限制，真正站得住脚的反对理由只有一个：「你的流量可能不够同时跑 20 个不同的 A/B 测试。」确实如此，那就别同时做 20 个 A/B 测试。用逐层筛选的办法，每一层用一种成本更低的测试：</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<ul>
+<li>Build ten real prototypes, not wireframes. They should be real code, with a working UI, real backend interactions, running in a sandbox.</li>
+<li>Dogfood all ten for a day. Chances are you'll kill five of them, and probably for reasons you wouldn't have imagined from the wireframes.</li>
+<li>Run five real-user tests for each of the remaining. The classic Jakob Nielsen wisdom that you find most usability problems when you test five users still holds up, though he has always been more focused on the cheap iterations than the number five.</li>
+<li>Test the final two or three with a fake-door or small cohort test and track early metrics.</li>
+<li>A/B test the final one against the current version, with the traffic you have.</li>
+</ul>
+</div><div class="cell cn">
+<ul>
+<li>做 10 个真原型，不只画线框图。它们应该有实际代码、可用的界面和真实的后端交互，并在沙箱里运行。</li>
+<li>花一天把 10 个原型都内部试用一遍。你很可能会砍掉其中 5 个，原因很可能是只看线框图时根本想不到的。</li>
+<li>剩下的每个原型，各找 5 位真实用户来测试。Jakob Nielsen 的老经验仍然适用：测 5 个用户就能发现大多数可用性问题。不过 Nielsen 一直更看重低成本地反复迭代，并不执着于 5 这个数字。</li>
+<li>最后剩下的两三个方案，用假门测试（fake-door test），或先给一小组用户试用，追踪早期指标。</li>
+<li>选出最后一个方案，用手头的流量和现有版本做 A/B 测试。</li>
+</ul>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a href="./assets/translations/original/a2b82b1d455afe84.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/a2b82b1d455afe84.png"><source type="image/webp" srcset="./assets/optimized/a2b82b1d455afe84-640-q88.webp 640w, ./assets/optimized/a2b82b1d455afe84-1024-q88.webp 1024w, ./assets/optimized/a2b82b1d455afe84-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/a2b82b1d455afe84.png" alt="The experiment funnel from ten prototypes to one A/B test" width="1760" height="996" decoding="async" loading="lazy"></picture></a></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a href="./assets/translations/original/a2b82b1d455afe84.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/a2b82b1d455afe84.png"><source type="image/webp" srcset="./assets/optimized/a2b82b1d455afe84-640-q88.webp 640w, ./assets/optimized/a2b82b1d455afe84-1024-q88.webp 1024w, ./assets/optimized/a2b82b1d455afe84-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/a2b82b1d455afe84.png" alt="从十个原型筛到一个 A/B 测试的实验漏斗" width="1760" height="996" decoding="async" loading="lazy"></picture></a>
+<details class="img-trans"><summary>图中文字 · 中文翻译</summary>
+<p>做出 10 个 → 内部试用后剩 5 个 → 2–3 个给小范围用户试用 → 1 个进 A/B 测试。大多数点子在最前面被筛掉，就在内部试用和五人测试阶段。</p>
+</details></figure>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Most ideas get cut at the top, in the dogfooding and five-user-test stage. You're not a spec-writer anymore. You're designing the test funnel, setting the thresholds and success criteria. The prototype is your spec. The learning log becomes your PRD.</p>
+</div><div class="cell cn">
+<p>大多数点子在最前面就会被筛掉：要么没过内部试用，要么没过五人测试。你的工作从编写需求规格变成了设计筛选流程、设定门槛和成功标准。原型就是规格，实验记录逐渐成为你的 PRD。</p>
+</div></section>
+
+<h2 class="section-head" id="build-to-learn"><span class="en" lang="en">Product ambition 3: Build what you don't know / </span>产品目标三：把没把握的点子做出来试试</h2>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Product orgs often have a list of possible features they might do in the future. Should we have a public API? Should we build a mobile app? Three of our competitors have done a Slack integration, so should we?</p>
+</div><div class="cell cn">
+<p>产品部门往往有一份「以后可能做」的功能清单。我们该不该开放 API？要不要做手机 App？三家竞品都接了 Slack，我们要不要也接？</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>It sits in the planning docs for months or years. In the past, the cost of discovery was nearly equal to the cost of commitment. So we made decisions by arguing and analogizing. "Competitor X has this, so we should do this too." Analogy, not data. They're going all-in for their users. But now, the cost of discovery is almost zero. Just build a decent guess, flag it, show it to the users who asked for it, and you know a week later.</p>
+</div><div class="cell cn">
+<p>这些问题在规划文档里搁上几个月甚至几年。过去，做个东西来弄清它值不值得做，成本几乎和正式承诺要做一样高。于是我们靠辩论和类比做决定：「竞品 X 做了，我们也该做。」这只是类比，没有数据。对方是为了自己的用户全力投入。现在，弄清答案的成本几乎为零。按你认为靠谱的方向先做一个版本，用功能开关控制，只给提出需求的用户看，一周后就有答案。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Being cheap to build means being cheap to know. Now, for the real counter and counter-counter-argument: being cheap to build does not mean being cheap to maintain. Every feature you build, you're also adding support ticket volume, documentation, edge cases, security exposure, and one more thing that your users are going to ignore. It's rare for a product to be expensive to build, but it's common for a product to be expensive to maintain. That means that any organization that builds everything that's cheap to build is quickly going to be left with a bunch of features, a bunch of confusion, and a bunch of incomprehensible product.</p>
+</div><div class="cell cn">
+<p>做起来便宜，弄清值不值也就便宜了。但有个必须正视的反对理由：好做的功能未必好维护。每加一项功能，就会多一些客服工单、文档、边界情况和安全暴露面，也多了一样用户可能根本不理的东西。产品很少贵在做出来，却常常贵在长期维护。一个团队要是把所有好做的功能都做了，很快就会堆出一大堆功能和困惑，让人看不懂产品到底是干什么的。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Code is cheap. Promises aren't.</p>
+</div><div class="cell cn">
+<p>代码便宜，承诺不便宜。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Here's a path forward that explicitly distinguishes between build for learning and build for maintaining:</p>
+</div><div class="cell cn">
+<p>可以这样区分「做出来了解需求」与「打算长期维护」：</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<ul>
+<li>Put your metrics upfront: "If 15% of requesters are actively using this weekly after 30 days, we'll keep it." Document the metric. Date it. Before you launch.</li>
+<li>Put a kill date on it: "If we don't keep it by [date], it gets killed." And by default, it gets killed. If you've planned for it, killing is cheap too.</li>
+<li>Minimize blast radius: Mark it, put it in a cohort, label it "experimental," make it explicit.</li>
+<li>Celebrate the kill: Teller's lab at X is famous for incentivizing people to kill their own ideas early, rather than the norm across companies of quietly frowning on it. If killing is a career-impacting activity, nobody is going to really run an experiment.</li>
+</ul>
+</div><div class="cell cn">
+<ul>
+<li>先定指标：「30 天后，如果提出需求的用户中，有 15% 每周都在用，就保留。」把指标写下来，标上日期，上线前就定好。</li>
+<li>定一个下线日期：「如果到 [日期] 还没决定保留，就下线。」默认下线。提前做了准备，下线也花不了多少功夫。</li>
+<li>缩小影响范围：打上标记，限定在一批用户里，标明「实验功能」，把它的性质说清楚。</li>
+<li>值得庆祝的不只是保留功能，也包括及时砍掉它。特勒领导的 X 实验室以鼓励员工尽早否掉自己的想法而闻名，很多公司却暗地里不喜欢这种做法。如果一次叫停会影响职业发展，谁还会真的做实验？</li>
+</ul>
+</div></section>
+
+<h2 class="section-head" id="next-product"><span class="en" lang="en">Product ambition 4: The next product, the next business / </span>产品目标四：做下一款产品，开拓下一门生意</h2>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>In 1985, Intel was in a deep hole. Their core business – the memory chip market they'd started in – was becoming a commodity, an unprofitable death spiral. So Andy Grove asked Gordon Moore the question that is now management legend: if we got fired, and the board hired a new CEO, what would they do? Moore answered instantly: they'd get out of the memory business. Grove then said basically, "why don't we just get up from our desks, walk out of the room, come back in, and do that?"</p>
+</div><div class="cell cn">
+<p>1985 年，英特尔身陷困境。它赖以起家的存储芯片业务正在变成低利润的大宗商品生意，陷入恶性循环。于是安迪·格鲁夫问了戈登·摩尔一个后来在管理界广为流传的问题：「如果我们被解雇，董事会请一位新 CEO，对方会怎么做？」摩尔立刻回答：「退出存储芯片业务。」格鲁夫的回答大意是：「那我们为什么不站起来，走出这间屋子，再走回来，自己这么做？」</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>And that's how Intel became a microprocessor business. That's the 100x question: what would a new team in your market build? Not another feature – but a new product if you started today?</p>
+</div><div class="cell cn">
+<p>英特尔就这样成了一家微处理器公司。这就是那个 100 倍问题：如果有一支新团队进入你所在的市场，会做出什么？假如今天从头开始，你会做哪款新产品，而不是给现有产品再加一个功能？</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a href="./assets/translations/original/0b1d01f46bac6071.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/0b1d01f46bac6071.png"><source type="image/webp" srcset="./assets/optimized/0b1d01f46bac6071-640-q88.webp 640w, ./assets/optimized/0b1d01f46bac6071-1024-q88.webp 1024w, ./assets/optimized/0b1d01f46bac6071-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/0b1d01f46bac6071.png" alt="Leaving and re-entering the room to think like a new team" width="1760" height="1036" decoding="async" loading="lazy"></picture></a></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a href="./assets/translations/original/0b1d01f46bac6071.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/0b1d01f46bac6071.png"><source type="image/webp" srcset="./assets/optimized/0b1d01f46bac6071-640-q88.webp 640w, ./assets/optimized/0b1d01f46bac6071-1024-q88.webp 1024w, ./assets/optimized/0b1d01f46bac6071-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/0b1d01f46bac6071.png" alt="走出房间再回来，换成新团队的视角" width="1760" height="1036" decoding="async" loading="lazy"></picture></a>
+<details class="img-trans"><summary>图中文字 · 中文翻译</summary>
+<p>「一支新团队会做什么？」走出去，再回来，问问一支新团队会做什么。</p>
+</details></figure>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Look at the internal tools that are secretly products (Slack started as a chat tool for a failing game studio, Basecamp as a project tool for a web design agency), and at the workarounds your customers run around you: the Monday CSV export, the Zapier automation, the intern manually porting data between your product and the other one. Every workaround is a half-assed product someone really needed.</p>
+</div><div class="cell cn">
+<p>看看哪些内部工具其实已经像个产品了。比如 Slack 最早是一家经营不善的游戏工作室的聊天工具，Basecamp 原本是网页设计公司的项目管理工具。再看看客户为了绕过产品限制在做什么：每周一导出 CSV、用 Zapier 自动化、让实习生把数据从你的产品手工搬到另一个产品。每个变通办法，都是有人真需要、却只做了半截的产品。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>And look at the startup that'd run you out of town. Imagine you were a startup today. How'd you pitch the company that'd take you out of business? Imagine that startup had a small team, and AI agents built into the core. Now imagine what that startup's early prototype would look like. Not a strategy slide deck, but a piece of code that you prototype over a few weeks, with one or two engineers. Run that up against your product and see what you learn. If you learn that someone could build a better product, that's the single most important thing you learn this year. It's way better to learn that than to watch someone's launch. Build the company that'll replace you before someone else does.</p>
+</div><div class="cell cn">
+<p>再想想，哪家创业公司能把你挤出市场。如果今天从零创业，你会怎么向别人介绍这家足以让现有业务关门的公司？假设它只有一小支团队，产品从核心就用上了 AI Agent。它最早的原型该长什么样？用一两个工程师花几周写个能跑的原型，别做战略幻灯片。拿原型和自家产品放在一起试一试，看看能学到什么。如果你发现别人能做出更好的产品，这会是你今年最重要的发现。现在发现，总比等到别人正式发布时才知道好。在别人动手前，先亲手做出那家会取代你的公司。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Obviously you can fool yourself here. It's still hard work to do the expensive parts: distribution, trust, sales, support, and a thousand other judgment calls on what not to build. Building was never the only hard part. Now it's a much smaller one. Now, you don't have to raise money or spin up a division to explore if a new idea is worth the expensive parts.</p>
+</div><div class="cell cn">
+<p>当然，这样做也容易高估自己。真正花钱费力的环节还在：分发、建立信任、销售、支持，还有无数次关于什么不做的判断。东西做出来从来就不是唯一的难事，如今它只占更小的一部分。现在，不用先融资或成立一个部门，就能试出某个点子是否值得投入那些昂贵的环节。</p>
+</div></section>
+
+<h2 class="section-head" id="new-bottlenecks"><span class="en" lang="en">What actually stops you at 10x and 100x / </span>做到 10 倍和 100 倍，究竟会卡在哪里？</h2>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>As building gets cheaper, the constraint moves to verifying the work, deciding what deserves to ship, and killing what doesn't. Agents can help with all three, but people still own the judgment. This is the factory floor we opened with. Spin up the motor, leave the floor alone, and here's where you run into the walls.</p>
+</div><div class="cell cn">
+<p>东西做起来越便宜，瓶颈就越往后移：怎么验证结果，什么值得上线，什么该砍掉。Agent 三件事都能帮忙，但判断仍得由人负责。回到开头的工厂：只把电机开起来，不改车间布局，接下来你就会在这些地方撞墙。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a href="./assets/translations/original/84f39765af8bcfa7.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/84f39765af8bcfa7.png"><source type="image/webp" srcset="./assets/optimized/84f39765af8bcfa7-640-q88.webp 640w, ./assets/optimized/84f39765af8bcfa7-1024-q88.webp 1024w, ./assets/optimized/84f39765af8bcfa7-1352-q88.webp 1352w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/84f39765af8bcfa7.png" alt="Five constraints agents do not remove, with responses for each" width="1352" height="938" decoding="async" loading="lazy"></picture></a></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a href="./assets/translations/original/84f39765af8bcfa7.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/84f39765af8bcfa7.png"><source type="image/webp" srcset="./assets/optimized/84f39765af8bcfa7-640-q88.webp 640w, ./assets/optimized/84f39765af8bcfa7-1024-q88.webp 1024w, ./assets/optimized/84f39765af8bcfa7-1352-q88.webp 1352w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/84f39765af8bcfa7.png" alt="Agent 无法消除的五种限制及应对办法" width="1352" height="938" decoding="async" loading="lazy"></picture></a>
+<details class="img-trans"><summary>图中文字 · 中文翻译</summary>
+<p><strong>客户的注意力：</strong>人一次只能消化这么多。功能多 10 倍，价值不会多 10 倍，往往还会下降。把相关改动组织成一批发布，不要不停地推送。也让 Agent 打磨和删减，不只负责生产。</p>
+<p><strong>决策频率：</strong>如果公司一个季度才拍板一次，做得越快，就有越多做完的事在等批准。让决策更贴近实际工作，预先定好停止条件，让实验结果说了算。</p>
+<p><strong>公司其他部门：</strong>工程跑到 10 倍，支持、文档、销售和法务仍是 1 倍，只会把瓶颈推到后面。让这些部门一起跟上：可以让 Agent 随功能起草文档、客服快捷回复和培训材料。</p>
+<p><strong>并行工作相互冲突：</strong>20 条线同时改同一处，迟早会互相踩到。明确负责人和接口，持续跑集成检查，不要拖到最后才跑。</p>
+<p><strong>品味：</strong>判断什么不该做没有变容易，反倒更有价值。把省下来的时间用在只有人能做的决定上。</p>
+</details></figure>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Lean manufacturing has a great phrase for the second row: "inventory". The stuff that's done, but hasn't shipped yet. Not a great thing to leave sitting there, not going anywhere, until it expires. Many of the teams taking this path are about to find out they're actually operating a warehouse.</p>
+</div><div class="cell cn">
+<p>精益生产对第二行有个很贴切的叫法：「库存」。工作做完了，还没交付。谁也不想让它们堆在那儿，动不了，最后还过了时。走这条路的不少团队很快就会发现，自己经营的其实是一座仓库。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a href="./assets/translations/original/b1ce048c09cf9e3d.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/b1ce048c09cf9e3d.png"><source type="image/webp" srcset="./assets/optimized/b1ce048c09cf9e3d-640-q88.webp 640w, ./assets/optimized/b1ce048c09cf9e3d-1024-q88.webp 1024w, ./assets/optimized/b1ce048c09cf9e3d-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/b1ce048c09cf9e3d.png" alt="Finished work waiting to ship as inventory" width="1760" height="1076" decoding="async" loading="lazy"></picture></a></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a href="./assets/translations/original/b1ce048c09cf9e3d.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/b1ce048c09cf9e3d.png"><source type="image/webp" srcset="./assets/optimized/b1ce048c09cf9e3d-640-q88.webp 640w, ./assets/optimized/b1ce048c09cf9e3d-1024-q88.webp 1024w, ./assets/optimized/b1ce048c09cf9e3d-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/b1ce048c09cf9e3d.png" alt="做完但尚未上线的工作堆成库存" width="1760" height="1076" decoding="async" loading="lazy"></picture></a>
+<details class="img-trans"><summary>图中文字 · 中文翻译</summary>
+<p>做完了，没上线。做完但尚未交付的工作就是库存。</p>
+</details></figure>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>The row I think about most is the last one. When it was expensive to build, scarcity did a lot of our decision-making for us. It made sense that we didn't build everything. Now we don't have to rely on scarcity. We need new ways to force discipline, and they're all rooted in humans with judgment, and the guts to use it.</p>
+</div><div class="cell cn">
+<p>我最常想的是最后一行。以前做东西贵，资源有限已经替我们做了很多取舍，不可能把所有东西都做出来。现在，不能再指望资源稀缺帮我们把关。得找新的办法约束自己，最终还是靠人能做出判断，也有勇气照自己的判断办。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>The stuff you choose not to build is the product.</p>
+</div><div class="cell cn">
+<p>你选择不做什么，也决定了产品是什么。</p>
+</div></section>
+
+<h2 class="section-head" id="earning-each-zero"><span class="en" lang="en">Earning each zero / </span>每多一个零，要先补什么？</h2>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a href="./assets/translations/original/07a692cc5697aede.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/07a692cc5697aede.png"><source type="image/webp" srcset="./assets/optimized/07a692cc5697aede-640-q88.webp 640w, ./assets/optimized/07a692cc5697aede-1024-q88.webp 1024w, ./assets/optimized/07a692cc5697aede-1298-q88.webp 1298w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/07a692cc5697aede.png" alt="Prerequisites and signs that a team has reached each level" width="1298" height="1012" decoding="async" loading="lazy"></picture></a></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a href="./assets/translations/original/07a692cc5697aede.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/07a692cc5697aede.png"><source type="image/webp" srcset="./assets/optimized/07a692cc5697aede-640-q88.webp 640w, ./assets/optimized/07a692cc5697aede-1024-q88.webp 1024w, ./assets/optimized/07a692cc5697aede-1298-q88.webp 1298w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/07a692cc5697aede.png" alt="各档倍数需要的前提及达标迹象" width="1298" height="1012" decoding="async" loading="lazy"></picture></a>
+<details class="img-trans"><summary>图中文字 · 中文翻译</summary>
+<p><strong>2 倍：</strong>写清任务，在本地跑测试并审查差异。对定义明确的简单任务，你已经能信任 Agent 提交的改动。</p>
+<p><strong>5 倍：</strong>每个 Agent 分支有 CI，每项改动有预览环境，PR 保持小，有多个并行环境，审查依据是测试输出、截图和数据。你能从容地同时做三到五件事，事后几乎没有回滚。</p>
+<p><strong>10 倍：</strong>有自动化评测和护栏（评测、视觉回归、性能预算、契约测试），能用功能开关和分阶段发布，还写清了产品质量的成功标准。多数改动无须逐行审查就能合并，回滚率也没上升。</p>
+<p><strong>100 倍：</strong>有一套实验流程（功能开关、分组、可信指标，事先定下的达标门槛和叫停日期），按周而非按季度决策，砍功能成为例行操作。实验达到预设门槛时，没人再争辩结果。</p>
+</details></figure>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Track one signal for each constraint: revert rate for verification, time from evidence to decision for deciding, and the share of missed-threshold experiments you actually kill on time for killing.</p>
+</div><div class="cell cn">
+<p>每处瓶颈都跟踪一个信号：验证看回滚率；决策看从拿到证据到拍板用了多久；叫停看没达标的实验里，有多少按时停掉了。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Revert rate is your slop meter, so watch it first.</p>
+</div><div class="cell cn">
+<p>回滚率能反映低质产出混进来多少，先盯住它。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a href="./assets/translations/original/93f41c345ed454df.jpg" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/93f41c345ed454df.jpg"><source type="image/webp" srcset="./assets/optimized/93f41c345ed454df-640-q88.webp 640w, ./assets/optimized/93f41c345ed454df-1024-q88.webp 1024w, ./assets/optimized/93f41c345ed454df-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/93f41c345ed454df.jpg" alt="Revert rates with and without adequate checks as ambition grows" width="1760" height="1036" decoding="async" loading="lazy"></picture></a></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a href="./assets/translations/original/93f41c345ed454df.jpg" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/93f41c345ed454df.jpg"><source type="image/webp" srcset="./assets/optimized/93f41c345ed454df-640-q88.webp 640w, ./assets/optimized/93f41c345ed454df-1024-q88.webp 1024w, ./assets/optimized/93f41c345ed454df-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/93f41c345ed454df.jpg" alt="目标放大时，补足检查和跳过检查的回滚率对比" width="1760" height="1036" decoding="async" loading="lazy"></picture></a>
+<details class="img-trans"><summary>图中文字 · 中文翻译</summary>
+<p>横轴：2 倍、5 倍、10 倍、100 倍；纵轴：回滚率。两条线：跳过检查、补齐检查。一次只加一个零，盯住回滚率。</p>
+</details></figure>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>If you're adding a zero and the revert rate is climbing, go back a level and build the checks you skipped. <strong>Only add zeros as fast as your checks can keep up.</strong></p>
+</div><div class="cell cn">
+<p>如果再加一个零，回滚率就开始上升，那就退回上一档，补上之前跳过的检查。<strong>检查能跟上多快，目标才放大多快。</strong></p>
+</div></section>
+
+<h2 class="section-head" id="impossible-list"><span class="en" lang="en">Keep an impossible list / </span>维护一份「做不到」清单</h2>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Keep an IMPOSSIBLE.md in your repo: what your agent tried and failed at, with the task, the prompt, the context and the check that failed. When someone asks you, "but can the AI really make the leap?", the best thing you can say is your impossible list and how your list has evolved. Models are changing every few months. If someone says confidently "this agent can't do X" it's likely that in three months they will be wrong. The next time you re-run your impossible list, try a better input and a better check, because many things that are impossible are simply underspecified.</p>
+</div><div class="cell cn">
+<p>在仓库里留一份 <code>IMPOSSIBLE.md</code>：记录 Agent 试过却没做成的事，写明任务、提示词、上下文，以及哪项检查没过。有人问「AI 真能跨过这道坎吗？」最有说服力的回答是拿出这份清单，告诉对方它是怎么变的。模型每隔几个月就在变。如果有人笃定地说「这个 Agent 做不了 X」，三个月后很可能就说错了。下回重跑清单里的任务时，试着换更好的输入和检查方法，因为很多「做不到」只是没把要求说清楚。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Your impossible list tests both estimates, yours and the model's, against what actually happened. As models and your checks improve, rerun it and let your ambition rise with the results.</p>
+</div><div class="cell cn">
+<p>这份清单用实际结果检验两份估计：你对模型的估计，以及模型对自己的估计。随着模型和检查方法改进，重新跑一遍，让目标随着结果往上调。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Some prompts I'd use to push a plan:</p>
+</div><div class="cell cn">
+<p>下面是几段我会用来重新审视计划的提示词：</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a href="./assets/translations/original/415c7d931f4d89ef.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/415c7d931f4d89ef.png"><source type="image/webp" srcset="./assets/optimized/415c7d931f4d89ef-640-q88.webp 640w, ./assets/optimized/415c7d931f4d89ef-1024-q88.webp 1024w, ./assets/optimized/415c7d931f4d89ef-1526-q88.webp 1526w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/415c7d931f4d89ef.png" alt="Three prompts for challenging a roadmap and testing ideas" width="1526" height="864" decoding="async" loading="lazy"></picture></a></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a href="./assets/translations/original/415c7d931f4d89ef.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/415c7d931f4d89ef.png"><source type="image/webp" srcset="./assets/optimized/415c7d931f4d89ef-640-q88.webp 640w, ./assets/optimized/415c7d931f4d89ef-1024-q88.webp 1024w, ./assets/optimized/415c7d931f4d89ef-1526-q88.webp 1526w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/415c7d931f4d89ef.png" alt="挑战现有路线图、试验新想法的三段提示词" width="1526" height="864" decoding="async" loading="lazy"></picture></a>
+<details class="img-trans"><summary>图中文字 · 中文翻译</summary>
+<p>这是我们下季度的路线图：[路线图]。这是排好优先级的待办：[待办]。假设实现成本现在只有原来的十分之一，但审查能力、用户注意力和决策流程都没变。把这个假设当真，你会怎么重写路线图？有哪些没排进去的事值得一试？</p>
+<p>把每项估时除以 30。要按这个时间做完，需要什么条件？按真实约束、沿用的约束和验证缺口分类。哪些正在争论的决定应该拿去做实验？成本最低的试法是什么？成功标准和叫停日期是什么？要按这个速度安全上线，还缺哪些条件？哪些事该停止做？别为了迁就现在的速度而缩小答案的范围。</p>
+<p>假如你今天带一支两人创业团队，拿着最新的 AI 工具来争取我们产品的客户，你会从哪儿开始？会刻意不做什么？现在哪些问题只是用户在忍，而你会把它们解决掉？其中哪些我们自己两周内就能做出来，又有什么会挡住我们？</p>
+</details></figure>
+</div></section>
+
+<h2 class="section-head" id="move-the-machines"><span class="en" lang="en">Move the machines / </span>把机器挪一挪</h2>
+
+<section class="pair"><div class="cell en" lang="en">
+<p><strong>Pick a project soon, ideally one you've been putting off because it seems too big.</strong> Take the estimate and divide it by a number like 30. Then ask what would have to be true to hit that date. Write down everything in the way.</p>
+</div><div class="cell cn">
+<p><strong>最近就挑一个项目，最好是那个一直嫌太大、迟迟没动手的项目。</strong>把估时除以一个数，比如 30。接着问：要赶上这个日期，得满足哪些条件？把挡在前面的事都写下来。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Start on those today. Some of it will be there because building used to be slow. Try the project without those steps. The rest will be checks you don't have yet. Build those first. Then give the agent the goal, along with guardrails, a clear definition of done and a way to check its work. See how far it gets.</p>
+</div><div class="cell cn">
+<p>今天就开始处理。有些步骤只是因为过去实现太慢才留下的，试着绕开它们做一次。剩下的是你还没有的检查，先把它们补上。然后把目标交给 Agent，说清边界、完成标准和检验办法，看看它能走多远。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p><strong>If it works, try something bigger! If it doesn't, find out why.</strong></p>
+</div><div class="cell cn">
+<p><strong>做成了，就试个更大的！没成，就找出为什么。</strong></p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Maybe the goal was vague, the checks were missing or the model can't do it yet. Fix what you can, add the rest to IMPOSSIBLE.md, and try again when the next model comes out. Keep an eye on your revert rate, how long decisions take, and whether you kill things on time. If reverts start climbing, fix your checks before you add another zero.</p>
+</div><div class="cell cn">
+<p>也许是目标太模糊，也许是少了检查，也许是模型还不会。能改的先改，剩下的记到 <code>IMPOSSIBLE.md</code>，等下一个模型出来再试。盯着回滚率，记下做决定用了多久，也看看该砍掉的东西有没有按时砍掉。回滚率开始上升，就先补检查，再考虑多加一个零。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Electric motors helped factories, but many still had layouts built around the old shafts. To get more out of the motors, they had to move the machines.</p>
+</div><div class="cell cn">
+<p>电动机让工厂受益，但许多厂房还是围着老传动轴布局。要让电机发挥更大的作用，就得把机器挪一挪。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Your plan was probably made when building was expensive. <strong>Before you ask an agent to do it faster, ask if you'd still make the same plan today. If you wouldn't, start there.</strong></p>
+</div><div class="cell cn">
+<p>你的计划很可能是在实现成本还很高的时候定的。<strong>让 Agent 加速执行之前，先问问：如果今天重来，你还会定同一份计划吗？如果不会，就从改计划开始。</strong></p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p><em>I know I'm writing this from the perspective of someone at an AI lab and most folks have to think about a token budget. I'm not suggesting you burn through these. Pick one ambitious task on your existing plan that would teach you most about what your agent can do and start there.</em></p>
+</div><div class="cell cn">
+<p><em>我知道，我是在 AI 实验室工作的，很多人却得精打细算地用 token。我不是建议你把预算烧光。就从现有计划里挑一件有挑战的事：做过之后，你会更清楚 Agent 到底能做什么。先试这一件。</em></p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a href="./assets/translations/original/5797f62278088ec9.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/5797f62278088ec9.png"><source type="image/webp" srcset="./assets/optimized/5797f62278088ec9-640-q88.webp 640w, ./assets/optimized/5797f62278088ec9-850-q88.webp 850w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/5797f62278088ec9.png" alt="Pangram analysis: AI 1%, AI-assisted 0%, Human 99%" width="850" height="290" decoding="async" loading="lazy"></picture></a></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a href="./assets/translations/original/5797f62278088ec9.png" aria-label="查看原尺寸插图"><picture data-image-asset="assets/translations/original/5797f62278088ec9.png"><source type="image/webp" srcset="./assets/optimized/5797f62278088ec9-640-q88.webp 640w, ./assets/optimized/5797f62278088ec9-850-q88.webp 850w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/5797f62278088ec9.png" alt="Pangram 分析：AI 生成 1%，AI 辅助 0%，人工撰写 99%" width="850" height="290" decoding="async" loading="lazy"></picture></a>
+<details class="img-trans"><summary>图中文字 · 中文翻译</summary>
+<p>完全由人撰写。AI 生成：1%；AI 辅助：0%；人工撰写：99%。Pangram 的分析认为，这段文字由人撰写。</p>
+</details></figure>
+</div></section>
+
+</main><!-- site:comments:start --><section id="comments" class="comments" aria-label="文章评论"><h2>评论</h2><div class="giscus"></div><p class="comments-status">评论由 GitHub Discussions 提供。</p></section><!-- site:comments:end --><!-- site:comment-scripts:start --><script src="./comments-config.js?v=2"></script><script src="./comments.js?v=6" defer></script><!-- site:comment-scripts:end -->
+<footer class="source-footer">来源：<a href="https://x.com/addyosmani/status/2128026328871952420" target="_blank" rel="noopener noreferrer">Addy Osmani 在 X 发布的文章</a>（2026-12-02）。也可直接打开 <a href="https://x.com/i/article/2127631642999336960" target="_blank" rel="noopener noreferrer">X Article</a>。译于 2026-12-02，翻译：zwhu。</footer>
+<div class="progress" aria-hidden="true"></div>
+<script>
+const mode=document.getElementById('mode'),size=document.getElementById('size');
+mode.addEventListener('click',()=>{const on=document.body.classList.toggle('single');mode.setAttribute('aria-pressed',String(on));mode.textContent=on?'恢复左右对照':'只看中文';});
+size.addEventListener('click',()=>{const on=document.body.classList.toggle('large');size.setAttribute('aria-pressed',String(on));size.textContent=on?'恢复字号':'放大字号';});
+document.getElementById('print').addEventListener('click',()=>window.print());
+function progress(){const d=document.documentElement;document.querySelector('.progress').style.width=(d.scrollHeight>d.clientHeight?100*d.scrollTop/(d.scrollHeight-d.clientHeight):100)+'%';}
+addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);progress();
+</script>
+<!-- site:analytics:start --><!-- Cloudflare Web Analytics --><script async type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c6667d9ae98e4234bba57cd49d2353f9"}'></script><!-- End Cloudflare Web Analytics --><!-- site:analytics:end --></body>
+</html>
