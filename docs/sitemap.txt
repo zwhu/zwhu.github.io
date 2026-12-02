@@ -1,4 +1,5 @@
 https://zwhu.github.io/about.html
+https://zwhu.github.io/agent-ambition-bottleneck.html
 https://zwhu.github.io/agent-design-system.html
 https://zwhu.github.io/blog-issue-1.html
 https://zwhu.github.io/blog-issue-10.html

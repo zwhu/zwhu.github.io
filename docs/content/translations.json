@@ -1,5 +1,11 @@
 [
   {
+    "path": "agent-ambition-bottleneck.html",
+    "title": "你敢定多大的目标，决定了 Agent 能走多远",
+    "excerpt": "把原来的计划做快几倍之后，下一步该做什么？Addy Osmani 用 2 倍到 100 倍的四个台阶，解释瓶颈如何从写代码转向验证、决策和叫停。",
+    "labels": ["Addy Osmani", "英中对照"]
+  },
+  {
     "path": "effective-context-engineering-for-ai-agents.html",
     "title": "AI Agent 的上下文工程实践",
     "excerpt": "Anthropic 解释为什么上下文越多不一定越好，以及如何设计提示词和工具、按需检索信息，并通过压缩、笔记和子 Agent 支撑长程任务。",

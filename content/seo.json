@@ -99,6 +99,21 @@
         "datePublished": "2026-11-01"
       }
     },
+    "agent-ambition-bottleneck.html": {
+      "description": "Addy Osmani《你敢定多大的目标，决定了 Agent 能走多远》全文英中对照翻译，讨论从 2 倍到 100 倍的目标，以及验证、决策和叫停实验时遇到的瓶颈。",
+      "datePublished": "2026-12-02",
+      "author": {
+        "name": "Addy Osmani",
+        "url": "https://x.com/addyosmani"
+      },
+      "translationOfWork": {
+        "@type": "Article",
+        "name": "Your Ambition is your Agent's Bottleneck.",
+        "url": "https://x.com/addyosmani/status/2128026328871952420",
+        "inLanguage": "en",
+        "datePublished": "2026-12-02"
+      }
+    },
     "effective-context-engineering-for-ai-agents.html": {
       "description": "Anthropic《AI Agent 的上下文工程实践》全文英中对照翻译，介绍注意力预算、按需检索、上下文压缩、结构化笔记和子 Agent，保留原文插图。",
       "datePublished": "2026-12-01",
