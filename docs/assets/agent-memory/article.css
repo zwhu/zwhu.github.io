@@ -1,0 +1,21 @@
+.translation-table{overflow-x:auto}
+.translation-table table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.55}
+.translation-table table:has(th:nth-child(5)){min-width:420px}
+.translation-table th,.translation-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.translation-table th{background:var(--code);font-weight:600}
+.translation-table:focus-visible,.translation-charts select:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+.translation-content .translation-figure{margin:14px 0}
+.figure-original{display:block;width:fit-content;max-width:100%;margin:0 auto}
+.translation-page .figure-original img{display:block}
+.translation-figure .cell{padding-block:10px}
+.translation-figure .img-trans p{font-size:inherit;line-height:inherit;margin-top:6px}
+.translation-charts h4,.chart-legend,.chart-sources{margin:8px 0;text-align:center;color:var(--muted);font-size:11px}
+.chart-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px}
+.chart-legend span::before{display:inline-block;content:"";width:6px;height:6px;margin-right:5px;border-radius:50%;background:#5f5d57;vertical-align:1px}
+.chart-legend span:first-child::before{border-radius:0;background:#2448ff;transform:rotate(45deg)}
+.chart-legend span:nth-child(3)::before{background:#302f2b}
+.chart-sources a{color:var(--accent)}
+.translation-charts{padding:12px 0;border-bottom:1px solid var(--line)}
+.translation-charts label{font-size:12px;color:var(--muted)}
+.translation-charts select{margin-left:6px;max-width:100%;padding:4px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--text);font:inherit}
