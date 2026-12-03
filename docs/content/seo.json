@@ -99,6 +99,21 @@
         "datePublished": "2026-11-01"
       }
     },
+    "the-bitter-lesson-for-agent-memory.html": {
+      "description": "Arjun Kumar《Agent 记忆的苦涩教训》全文英中对照翻译，比较原始事件日志与专用记忆系统的评测表现，介绍热缓存、索引和事件日志三层设计。",
+      "datePublished": "2026-12-02",
+      "author": {
+        "name": "Arjun Kumar",
+        "url": "https://x.com/arjunkmrm"
+      },
+      "translationOfWork": {
+        "@type": "Article",
+        "name": "The bitter lesson for agent memory",
+        "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+        "inLanguage": "en",
+        "datePublished": "2026-12-02"
+      }
+    },
     "agent-ambition-bottleneck.html": {
       "description": "Addy Osmani《你敢定多大的目标，决定了 Agent 能走多远》全文英中对照翻译，讨论从 2 倍到 100 倍的目标，以及验证、决策和叫停实验时遇到的瓶颈。",
       "datePublished": "2026-12-02",

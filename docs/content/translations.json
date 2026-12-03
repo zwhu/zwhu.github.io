@@ -1,5 +1,11 @@
 [
   {
+    "path": "the-bitter-lesson-for-agent-memory.html",
+    "title": "Agent 记忆的苦涩教训",
+    "excerpt": "让 Agent 自己用 SQL 和全文搜索查原始日志，效果如何？Arjun Kumar 用五项评测比较原始日志与专用记忆系统，并提出由热缓存、索引和事件日志组成的三层设计。",
+    "labels": ["Arjun Kumar", "英中对照"]
+  },
+  {
     "path": "agent-ambition-bottleneck.html",
     "title": "你敢定多大的目标，决定了 Agent 能走多远",
     "excerpt": "把原来的计划做快几倍之后，下一步该做什么？Addy Osmani 用 2 倍到 100 倍的四个台阶，解释瓶颈如何从写代码转向验证、决策和叫停。",
