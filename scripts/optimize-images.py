@@ -100,6 +100,7 @@ def main():
             'claude-code-review.html', 'engineers-new-problems.html', 'agent-design-system.html',
             'shipping-with-claude-code.html', 'top-10-rsi-papers-2026.html', 'critical-thinking-when-agents-do-the-work.html',
             'effective-context-engineering-for-ai-agents.html', 'agent-ambition-bottleneck.html',
+            'building-verification-loops-in-claude-code-with-skills.html',
         )
         for start, original, attrs, anchored, pictured in reversed(images.images):
             if attrs.get('src', '').removeprefix('./') not in assets:

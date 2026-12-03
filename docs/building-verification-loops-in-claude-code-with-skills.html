@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用 Skill 为 Claude Code 搭建验证循环 · 全文对照翻译</title>
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./translation.css?v=20261103">
+<link rel="stylesheet" href="./archive.css"><link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<!-- SEO:start -->
+<meta name="description" content="Delba de Oliveira《用 Skill 为 Claude Code 搭建验证循环》全文英中对照翻译，介绍如何把手动检查写成 Skill 并在本地或 PR 中运行。">
+<link rel="canonical" href="https://zwhu.github.io/building-verification-loops-in-claude-code-with-skills.html">
+<meta name="author" content="Delba de Oliveira">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zwhu 的技术博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="用 Skill 为 Claude Code 搭建验证循环 · 全文对照翻译">
+<meta property="og:description" content="Delba de Oliveira《用 Skill 为 Claude Code 搭建验证循环》全文英中对照翻译，介绍如何把手动检查写成 Skill 并在本地或 PR 中运行。">
+<meta property="og:url" content="https://zwhu.github.io/building-verification-loops-in-claude-code-with-skills.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="用 Skill 为 Claude Code 搭建验证循环 · 全文对照翻译">
+<meta name="twitter:description" content="Delba de Oliveira《用 Skill 为 Claude Code 搭建验证循环》全文英中对照翻译，介绍如何把手动检查写成 Skill 并在本地或 PR 中运行。">
+<meta name="twitter:site" content="@zwhu__">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zwhu.github.io/#website","url":"https://zwhu.github.io/","name":"zwhu 的技术博客","inLanguage":"zh-CN","publisher":{"@id":"https://zwhu.github.io/#author"}},{"@type":"Person","@id":"https://zwhu.github.io/#author","name":"zwhu","url":"https://zwhu.github.io/about.html","sameAs":["https://github.com/zwhu","https://x.com/zwhu__"]},{"@type":"WebPage","@id":"https://zwhu.github.io/building-verification-loops-in-claude-code-with-skills.html#webpage","url":"https://zwhu.github.io/building-verification-loops-in-claude-code-with-skills.html","name":"用 Skill 为 Claude Code 搭建验证循环 · 全文对照翻译","description":"Delba de Oliveira《用 Skill 为 Claude Code 搭建验证循环》全文英中对照翻译，介绍如何把手动检查写成 Skill 并在本地或 PR 中运行。","inLanguage":"zh-CN","isPartOf":{"@id":"https://zwhu.github.io/#website"},"mainEntity":{"@id":"https://zwhu.github.io/building-verification-loops-in-claude-code-with-skills.html#article"}},{"@type":"BlogPosting","@id":"https://zwhu.github.io/building-verification-loops-in-claude-code-with-skills.html#article","url":"https://zwhu.github.io/building-verification-loops-in-claude-code-with-skills.html","headline":"用 Skill 为 Claude Code 搭建验证循环","description":"Delba de Oliveira《用 Skill 为 Claude Code 搭建验证循环》全文英中对照翻译，介绍如何把手动检查写成 Skill 并在本地或 PR 中运行。","inLanguage":["zh-CN","en"],"mainEntityOfPage":{"@id":"https://zwhu.github.io/building-verification-loops-in-claude-code-with-skills.html#webpage"},"author":{"@type":"Person","name":"Delba de Oliveira"},"publisher":{"@id":"https://zwhu.github.io/#author"},"datePublished":"2026-07-22","translationOfWork":{"@type":"Article","name":"Building verification loops in Claude Code with skills","url":"https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills","inLanguage":"en","datePublished":"2026-07-22"}}]}</script>
+<!-- SEO:end -->
+</head>
+<body class="translation-page"><!-- site:header:start --><header class="site-header"><a class="brand" href="./index.html">zwhu<span>.</span></a><nav aria-label="主导航"><a href="./index.html#writing">思考</a><a href="./translations.html" aria-current="location">翻译留档</a><a href="./learning.html">交互式学习</a><a href="./about.html">关于</a></nav></header><!-- site:header:end -->
+<section class="translation-header">
+<div class="eyebrow">翻译留档 / 英中对照</div>
+<h1>用 Skill 为 Claude Code 搭建验证循环</h1>
+<p class="subtitle" lang="en">Building verification loops in Claude Code with skills</p>
+<div class="meta"><span>作者：Delba de Oliveira</span><span>原文发布：<time datetime="2026-07-22">2026 年 7 月 22 日</time></span><a href="https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills" target="_blank" rel="noopener noreferrer">在 Claude 阅读原文 ↗</a></div>
+<div class="notice">英中逐段对照，保留原文代码示例、插图和视频入口。翻译：zwhu。</div>
+<div class="toolbar" aria-label="阅读设置">
+  <button id="mode" type="button" aria-pressed="false">只看中文</button>
+  <button id="size" type="button" aria-pressed="false">放大字号</button>
+  <button id="print" type="button">打印 / 保存 PDF</button>
+  <span class="hint">中英对照 · 正文与插图离线可读</span>
+</div>
+</section>
+<main id="content" class="translation-content">
+<div class="columns"><span>ENGLISH / 英文原文</span><span>中文 / 对应译文</span></div>
+<section class="pair"><div class="cell en" lang="en">
+<p>How to turn your manual checks into skills, so Claude closes its own feedback loop.</p>
+</div><div class="cell cn">
+<p>把手动检查写成 Skill，让 Claude 自己检查、修复，再验证。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Most <a href="https://claude.com/resources/articles/introduction-to-agentic-coding">agentic coding</a> sessions follow a loop: you ask for a change, Claude gathers context, takes action, verifies the results, and if needed, loops back to gather additional context.</p>
+</div><div class="cell cn">
+<p>大多数 <a href="https://claude.com/resources/articles/introduction-to-agentic-coding">Agent 编程</a>会话都遵循同一个循环：你提出改动，Claude 收集上下文、采取行动、验证结果。必要时，它会回头补充上下文，再跑一轮。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Verification is <a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/">how agents check their work</a> before responding. Claude already does some of this from observing the deterministic signals in your codebase, including type checkers, linters, tests, and runtime errors. Whatever Claude can&#x27;t infer becomes the steps you take to manually check a feature.</p>
+</div><div class="cell cn">
+<p>验证是 <a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/">Agent 在回复前检查自己工作的方式</a>。Claude 已会根据代码库里的确定性信号做一部分检查，比如看类型检查、lint、测试和运行时错误。它看不出来的问题，就得靠你手动验证功能。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>These manual steps, however, can be transformed into verification loops. In <a href="https://claude.com/product/claude-code">Claude Code</a>, a verification loop is an iterative process where Claude checks and attempts to fix the work.</p>
+</div><div class="cell cn">
+<p>这些手动步骤可以变成验证循环。在 <a href="https://claude.com/product/claude-code">Claude Code</a> 中，验证循环就是让 Claude 检查自己的工作，发现问题就尝试修复，再继续检查。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a href="./assets/translations/original/270940d2b9ffb6c7.png"><picture data-image-asset="assets/translations/original/270940d2b9ffb6c7.png"><source type="image/webp" srcset="./assets/optimized/270940d2b9ffb6c7-640-q88.webp 640w, ./assets/optimized/270940d2b9ffb6c7-1024-q88.webp 1024w, ./assets/optimized/270940d2b9ffb6c7-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/270940d2b9ffb6c7.png" alt="diagram of the agentic loop: 1. gathering context, 2. taking action, 3. verifying results." width="1920" height="1080" loading="lazy" decoding="async"></picture></a>
+<figcaption>The agentic loop: 1. gathering context, 2. taking action, 3. verifying results.</figcaption></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a href="./assets/translations/original/270940d2b9ffb6c7.png"><picture data-image-asset="assets/translations/original/270940d2b9ffb6c7.png"><source type="image/webp" srcset="./assets/optimized/270940d2b9ffb6c7-640-q88.webp 640w, ./assets/optimized/270940d2b9ffb6c7-1024-q88.webp 1024w, ./assets/optimized/270940d2b9ffb6c7-1600-q88.webp 1600w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/270940d2b9ffb6c7.png" alt="Agent 循环：收集上下文、采取行动、验证结果" width="1920" height="1080" loading="lazy" decoding="async"></picture></a>
+<figcaption>Agent 循环：1. 收集上下文；2. 采取行动；3. 验证结果。</figcaption><details class="img-trans"><summary>图中文字 · 中文翻译</summary><p>提示词 → 收集上下文 → 采取行动 → 验证结果 → 回复。虚线框为 Agent 循环：收集上下文、采取行动、验证结果；验证后如需再试，回到「收集上下文」。回复后，用户可以提出下一条提示词。</p></details></figure>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>In this article, we cover the most common types of verification loops and show you what we use inside Anthropic. Then we’ll show how to encode the manual checks you already do as skills, so Claude can close its own feedback loop and you can work on something else while it iterates.</p>
+</div><div class="cell cn">
+<p>本文介绍常见的验证循环，也看看 Anthropic 内部怎么用。接着会说明如何把你已经在做的手动检查写成 Skill，让 Claude 自己完成「检查、修复、再检查」的过程，你可以在它迭代时去做别的事。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>New to agent loops? Start with <a href="https://claude.com/resources/articles/getting-started-with-loops">getting started with loops</a>.</p>
+</div><div class="cell cn">
+<p>还没接触过 Agent 循环？可以先看<a href="https://claude.com/resources/articles/getting-started-with-loops">《循环入门》</a>。</p>
+</div></section>
+
+<h2 class="section-head" id="what-is-a-verification-loop"><span class="en" lang="en">What is a verification loop? / </span>什么是验证循环？</h2>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>A verification loop is a repeating cycle where an AI agent checks its own work — running tests, linters, or custom checks — and fixes what fails before moving on. In Claude Code, verification loops can be packaged as skills, so every session applies the same checks automatically instead of relying on a human to remember them.</p>
+</div><div class="cell cn">
+<p>验证循环让 AI Agent 反复检查自己的工作：跑测试、lint 或自定义检查，修好没通过的地方，再往下走。在 Claude Code 中，可以把验证循环封装成 Skill，让每次会话自动执行同样的检查，不用靠人记得做。</p>
+</div></section>
+
+<h2 class="section-head" id="built-in-verification-loops"><span class="en" lang="en">Built-in verification loops / </span>内置的验证方式</h2>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Before diving into designing custom verification loops, it can be helpful to understand the built-in support Claude has for a number of different verification loops. Common features and approaches include:</p>
+</div><div class="cell cn">
+<p>在设计自定义验证循环前，可以先看看 Claude 已经支持哪些做法。常用功能和方式包括：</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<ul><li><strong>/verify skill</strong>: builds, runs, and observes the changes in your application.</li><li><strong>Toolchain</strong>: Claude aims to catch and act on error codes and warnings from any tool you provide such as a linter. A good practice is to list your exact build and test commands in <a href="https://claude.com/resources/articles/using-claude-md-files">CLAUDE.md</a> so Claude doesn&#x27;t have to infer them.</li><li><strong><a href="https://claude.com/resources/articles/code-review-is-now-generally-available">Code Review</a> (research preview)</strong>: A managed multi-agent service that runs an automated review pass on PRs in the repos you enable. You can manually fix the finding and push, or close the loop by commenting @claude on the finding (if you’ve already set up and configured GitHub Actions, below).</li><li><strong>GitHub Actions</strong>: Define a job that invokes Claude with a verification skill, and the same checks you run locally fire on every push or PR.</li><li><strong>Spec validation</strong>: A skill that helps verify each change against a markdown spec in the repo and looks to fix violations.</li><li><strong>Rubrics in Claude Managed Agents (beta)</strong>: A managed agentic service that allows you to verify outcomes against a rubric using a separate grader agent. Failures loop back for rework automatically.</li></ul>
+</div><div class="cell cn">
+<ul><li><strong><code>/verify</code> Skill</strong>：构建并运行应用，观察改动后的实际表现。</li><li><strong>工具链</strong>：Claude 会尝试识别你提供的工具（如 linter）返回的错误码和警告，并据此处理。建议在 <a href="https://claude.com/resources/articles/using-claude-md-files"><code>CLAUDE.md</code></a> 里写清准确的构建和测试命令，省得 Claude 自己猜。</li><li><strong><a href="https://claude.com/resources/articles/code-review-is-now-generally-available">Code Review</a>（研究预览）</strong>：托管的多 Agent 服务，可为启用此功能的仓库自动审查 PR。你可以手动修复审查发现的问题并推送；如果已经按下文配置 GitHub Actions，也可以直接在该条发现下评论 <code>@claude</code>，让 Claude 接手修复。</li><li><strong>GitHub Actions</strong>：配置一个调用 Claude 和验证 Skill 的任务，让每次 push 或 PR 都跑和本地一样的检查。</li><li><strong>规范校验</strong>：用 Skill 对照仓库里的 Markdown 规范核对每项改动，并尝试修复不符合规范的地方。</li><li><strong>Claude Managed Agents 中的评分标准（Beta）</strong>：在托管 Agent 服务里，让一个独立的评分 Agent 按标准验收结果。没通过的结果会自动退回重做。</li></ul>
+</div></section>
+
+<h2 class="section-head" id="writing-verification-loops"><span class="en" lang="en">Writing verification loops / </span>编写验证循环</h2>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>When you have an existing project and you find yourself making the same small corrections every time Claude implements a new feature for you, it’s time to turn those steps into your own custom verification loop. The first step is to write down everything that you find yourself doing every time</p>
+</div><div class="cell cn">
+<p>如果项目已经在做，而 Claude 每实现一个新功能，你都要做同样的几处小修正，就可以把这些步骤做成自己的验证循环。先把每次都要做的事逐条记下来。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>The same goes if you&#x27;re starting a new project and need to figure out how the project should behave. Write the best-practices version in plain English, the way you&#x27;d hand it to a new teammate on day one.</p>
+</div><div class="cell cn">
+<p>如果刚开始一个新项目，还在确定它应该怎么运行，也可以这么做。用直白的话写下你认为正确的做法，就像给第一天入职的同事交代工作一样。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>If you&#x27;re struggling to articulate the verification check itself, ask Claude for best practices first and edit from there. Your version probably differs on a few specific points, and those differences are exactly what you want to capture.</p>
+</div><div class="cell cn">
+<p>如果一时说不清该检查什么，可以先让 Claude 给出最佳实践，再按项目改。你的做法大概会在几处具体细节上不同，恰恰是这些差异值得记下来。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p><strong>Pro tip</strong>: The check doesn&#x27;t have to be qualitative to belong here. &quot;Reject any migration that drops a column without a backfill step&quot; is a deterministic rule no generic linter will catch but a project-specific one will. Anything you keep having to enforce by hand as a manual check qualifies for capture as a loop.</p>
+</div><div class="cell cn">
+<p><strong>实用建议：</strong>确定性的规则也适合写进验证循环。比如「迁移脚本删除列之前，必须先补填数据，否则不通过」。通用 linter 查不出这条项目规则，针对项目编写的检查却可以。凡是你反复手动检查的要求，都可以写进循环。</p>
+</div></section>
+
+<h2 class="section-head" id="make-it-a-skill"><span class="en" lang="en">Make it a skill / </span>把检查写成 Skill</h2>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>The most common way to encode repetitive steps into a verification loop is to write it as a <a href="https://claude.com/resources/articles/complete-guide-to-building-skills-for-claude">skill</a>, and the fastest way to create a skill is to install the skill-creator plugin and let Claude interview you:</p>
+</div><div class="cell cn">
+<p>把重复步骤写进验证循环，最常见的办法是做成 <a href="https://claude.com/resources/articles/complete-guide-to-building-skills-for-claude">Skill</a>。最快的创建方式是安装 <code>skill-creator</code> 插件，让 Claude 通过提问了解你的工作流程：</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Example:</p>
+</div><div class="cell cn">
+<p>例如：</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<pre><code>/skill-creator Create a skill for verifying frontend changes end-to-end. Interview me about my workflow.</code></pre>
+</div><div class="cell cn">
+<pre><code>/skill-creator 创建一个用于端到端验证前端改动的 Skill。请向我提问，了解我的工作流程。</code></pre>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>You can also hand-write a skill by dropping a markdown file in .claude/skills/ inside your project. The simplest possible verification skill is a few lines of frontmatter plus a body:</p>
+</div><div class="cell cn">
+<p>你也可以手写 Skill：在项目的 <code>.claude/skills/</code> 下放一个 Markdown 文件。最简单的验证 Skill 只需要几行 front matter，再加上正文：</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<pre><code># .claude/skills/verify-log-hygiene/SKILL.md
+---
+name: verify-log-hygiene
+description: Check that error logs include the request ID and never
+  include the request body. Use when the diff touches error handling
+  or logging.
+allowed-tools: [Read, Edit, Grep]
+---
+Read the error-handling paths in the current diff.
+
+For each log call on an error path, confirm it includes the request ID
+and does not pass the request body, headers, or any user-supplied payload.
+
+Report each violation with file:line, then fix it: add the request ID
+where it&#x27;s missing and strip the payload from the log call.</code></pre>
+</div><div class="cell cn">
+<pre><code># .claude/skills/verify-log-hygiene/SKILL.md
+---
+name: verify-log-hygiene
+description: 检查错误日志是否包含请求 ID，且从不包含请求体。
+  当前改动涉及错误处理或日志时使用。
+allowed-tools: [Read, Edit, Grep]
+---
+阅读当前改动中处理错误的代码路径。
+
+检查错误路径里的每次日志调用：必须带上请求 ID，
+不能传入请求体、请求头或任何用户提供的数据。
+
+逐条报告违规，标明文件:行号，再修复：
+补上缺失的请求 ID，移除日志调用中的用户数据。</code></pre>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>The full schema and the philosophy behind it are in our <a href="https://claude.com/resources/articles/complete-guide-to-building-skills-for-claude">complete guide to building skills</a>.</p>
+</div><div class="cell cn">
+<p>完整的文件结构和设计思路，见<a href="https://claude.com/resources/articles/complete-guide-to-building-skills-for-claude">《编写 Skill 完全指南》</a>。</p>
+</div></section>
+
+<h2 class="section-head" id="match-the-check-to-where-it-runs"><span class="en" lang="en">Match the check to where it runs / </span>选在哪里运行检查</h2>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>The next thing to determine will be how the verification loop kicks off: standalone, embedded, chained, or tied to PR.</p>
+</div><div class="cell cn">
+<p>接下来要决定验证循环怎么启动：手动独立运行、嵌入现有 Skill、串联多个 Skill，还是绑定到每个 PR。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<h3>Standalone</h3>
+</div><div class="cell cn">
+<h3>独立运行</h3>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>You invoke it deliberately, after the artifact exists. A standalone skill earns its place for cross-cutting checks that don&#x27;t apply every time: a pre-commit security scan, a pre-PR accessibility audit, license-header verification across a repo. Anything you want available across many workflows but don&#x27;t want firing on every code change.</p>
+</div><div class="cell cn">
+<p>等产出已经有了，再主动调用 Skill。并非每次改动都要做、但又跨多个流程的检查，适合独立运行。例如提交前的安全扫描、提 PR 前的无障碍审查，或核对整个仓库的许可证文件头。你希望在多个流程里都能用到、但不想每次改代码都跑的检查，都适合这么做。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>The cost is that each invocation is still a turn you have to remember to take. The signal that you&#x27;ve outgrown standalone is when you&#x27;re running it after every change. At that point, the procedure has earned a permanent home: embed it or chain it.</p>
+</div><div class="cell cn">
+<p>代价是每次都得记得单独调用。如果你发现每次改动后都会跑同一项检查，就该把它固定到流程里：要么嵌进去，要么串起来。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<h3>Embedded</h3>
+</div><div class="cell cn">
+<h3>嵌入执行</h3>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Fires automatically as part of the producing skill. The check belongs to one specific workflow, and the workflow now runs it without you asking.</p>
+</div><div class="cell cn">
+<p>让负责产出结果的 Skill 自动执行检查。检查归入某一个具体流程，此后不用再单独提出。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>The simplest version is a one-line append to the producing skill&#x27;s body:</p>
+</div><div class="cell cn">
+<p>最简单的做法，是在负责产出结果的 Skill 正文末尾补上一行：</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<pre><code># .claude/skills/scaffold-component/SKILL.md
+---
+name: scaffold-component
+description: Scaffold a new React component under src/components/, including the component file, its co-located test, and an index export. Use when the user asks to create a new component.
+allowed-tools: [Read, Write, Edit, Bash, Glob]
+---
+
+# Scaffold a new React component
+
+Given a component name (PascalCase), create the following under `src/components/&lt;Name&gt;/`:
+
+1. `&lt;Name&gt;.tsx`: function component with a typed props interface and a default export.
+2. `&lt;Name&gt;.test.tsx`: React Testing Library test that renders the component and asserts it mounts without throwing.
+3. `index.ts`: re-export the default and any named exports.
+
+Follow the patterns in `src/components/Button/` as the reference. Match the import alias style (`@/components/...`) used throughout the codebase.
+
+# code continues...
+
+After creating the component file, run eslint on it and
+address any errors before reporting completion.</code></pre>
+</div><div class="cell cn">
+<pre><code># .claude/skills/scaffold-component/SKILL.md
+---
+name: scaffold-component
+description: 在 src/components/ 下创建 React 组件，同时生成同目录的测试文件和入口导出文件。用户要求新建组件时使用。
+allowed-tools: [Read, Write, Edit, Bash, Glob]
+---
+
+# 创建 React 组件的骨架
+
+给定一个 PascalCase 组件名，在 `src/components/&lt;Name&gt;/` 下创建：
+
+1. `&lt;Name&gt;.tsx`：函数组件，包含带类型的 props 接口和默认导出。
+2. `&lt;Name&gt;.test.tsx`：用 React Testing Library 渲染组件，验证挂载时不会抛出异常。
+3. `index.ts`：重新导出默认导出及所有具名导出。
+
+参考 `src/components/Button/`，沿用代码库里的导入别名写法（`@/components/...`）。
+
+# 其余代码从略……
+
+创建组件文件后，对该文件运行 eslint，修复所有错误再汇报完成。</code></pre>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Verify the embed works by invoking the skill on a fresh task and confirming the new step runs as part of the output. If it doesn&#x27;t, the skill&#x27;s description or earlier instructions aren&#x27;t pulling the appended check in.</p>
+</div><div class="cell cn">
+<p>找一个新任务调用 Skill，确认输出里确实执行了新增步骤。如果没有，说明 Skill 的描述或前面的指令还不足以让 Claude 执行这项检查。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Embedded only works on skills you can edit: ones you wrote yourself, or ones installed at a project level where the SKILL.md file is under your control. Built-in skills and plugin-managed skills (the kind that get overwritten on update) are off-limits for this pattern; for those, chain instead.</p>
+</div><div class="cell cn">
+<p>嵌入只适用于你能编辑的 Skill：要么是你自己写的，要么是在项目级安装、由你掌控 <code>SKILL.md</code> 文件的。内置 Skill 和由插件管理、更新时会被覆盖的 Skill 不适合这样改，对它们用串联更合适。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Skip embedded for checks that span workflows; those want standalone, so you can invoke them from any context.</p>
+</div><div class="cell cn">
+<p>跨多个流程的检查则保持独立，这样在任何场景都能调用。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<h3>Chained</h3>
+</div><div class="cell cn">
+<h3>串联执行</h3>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>One skill calls another at its end, and several verified handoffs run end-to-end.</p>
+</div><div class="cell cn">
+<p>让一个 Skill 在结束时调用下一个 Skill，把各个经过验证的步骤串成完整流程。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Members of Anthropic&#x27;s Claude Code team use this pattern in their day-to-day: /code-review hunts for bugs, /simplify cleans up the diff, a /verify skill confirms end-to-end behavior, and a custom /design skill checks against guidelines in a DESIGN.md file if the change touched UI.</p>
+</div><div class="cell cn">
+<p>Anthropic 的 Claude Code 团队日常就这么用：<code>/code-review</code> 找缺陷，<code>/simplify</code> 整理改动，<code>/verify</code> 检查端到端行为。如果改到了界面，再用自定义的 <code>/design</code> 对照 <code>DESIGN.md</code> 里的规范检查。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Chaining is also how you add verification to a skill you can&#x27;t modify: build a custom wrapper skill that invokes the original, then invokes your verification skill, as depicted below:</p>
+</div><div class="cell cn">
+<p>串联也能给你不能修改的 Skill 加上验证。自己写一个外层 Skill，先调用原来的 Skill，再调用验证 Skill，例如：</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<pre><code># .claude/skills/safe-refactor/SKILL.md
+Run /simplify on the current diff first.
+When /simplify finishes, invoke /verify-no-public-api-changes.</code></pre>
+</div><div class="cell cn">
+<pre><code># .claude/skills/safe-refactor/SKILL.md
+先对当前改动运行 /simplify。
+/simplify 结束后，调用 /verify-no-public-api-changes。</code></pre>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>What started as a habit (&quot;I always run /verify after /simplify&quot;) becomes a contract (&quot;/simplify always runs /verify when it finishes&quot;). The chain runs the whole dev cycle on its own. You only step in when something escalates back to you.</p>
+</div><div class="cell cn">
+<p>原先靠习惯（「我总是在 <code>/simplify</code> 之后跑 <code>/verify</code>」），现在成了固定约定（「<code>/simplify</code> 跑完一定会执行 <code>/verify</code>」）。整套开发流程可以自动跑完，只有遇到需要你处理的问题时才介入。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>You can skip chaining when the steps are independent enough that you sometimes want to run one without the others; chaining trades flexibility for automation. Chained verification loops can increase token spend, so it&#x27;s best to test these loops before deploying them broadly.</p>
+</div><div class="cell cn">
+<p>如果各步骤足够独立，有时你只想跑其中一步，就不用串联。串联用一部分灵活性换取自动化，也可能增加 token 消耗，最好先试跑再推广。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<h3>On every PR</h3>
+</div><div class="cell cn">
+<h3>在每个 PR 上运行</h3>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Once the chain is solid for your own changes, the same procedure can run on every PR. A teammate&#x27;s change passes the same gates yours did, whether they remembered to invoke the chain or not. The infrastructure is the same kind of thing as the chain you already wrote, one step further along: the same skills, the same rubrics, the same standards, applied without depending on the author&#x27;s diligence.</p>
+</div><div class="cell cn">
+<p>等这条流程在你自己的改动上跑稳了，就可以让每个 PR 都执行它。无论同事是否记得手动调用，他们的改动也要经过与你相同的检查。实现方式是把现有的串联流程往前推一步：用同样的 Skill、评分标准和验收要求，自动检查，不再依赖作者主动执行。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>This is where verification stops being personal infrastructure and becomes<a href="https://claude.com/resources/articles/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start"> team infrastructure</a>. The check you wrote down to save yourself two minutes a week is now saving everyone two minutes a week, on every change. Hold off on PR-wide gates while the chain is still in flux; every adjustment becomes a team-visible event.</p>
+</div><div class="cell cn">
+<p>验证流程也就从个人工具变成了<a href="https://claude.com/resources/articles/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start">团队的共用流程</a>。你为了每周省两分钟写下的检查，现在在每次改动时都运行，让团队里的每个人每周都能省下这两分钟。如果串联流程还在频繁调整，先别设成所有 PR 的门禁，否则每次调整都会影响整个团队。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<figure class="callout has-img"><a class="media-zoom" href="https://www.youtube.com/watch?v=wI0ptqCSL0I" target="_blank" rel="noopener noreferrer"><picture data-image-asset="assets/translations/original/3b65d59f6b650545.jpg"><source type="image/webp" srcset="./assets/optimized/3b65d59f6b650545-640-q88.webp 640w, ./assets/optimized/3b65d59f6b650545-1024-q88.webp 1024w, ./assets/optimized/3b65d59f6b650545-1280-q88.webp 1280w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/3b65d59f6b650545.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture><span class="media-play">▶ Watch on YouTube</span></a>
+<figcaption>Stop babysitting your agents</figcaption></figure>
+</div><div class="cell cn">
+<figure class="callout has-img"><a class="media-zoom" href="https://www.youtube.com/watch?v=wI0ptqCSL0I" target="_blank" rel="noopener noreferrer"><picture data-image-asset="assets/translations/original/3b65d59f6b650545.jpg"><source type="image/webp" srcset="./assets/optimized/3b65d59f6b650545-640-q88.webp 640w, ./assets/optimized/3b65d59f6b650545-1024-q88.webp 1024w, ./assets/optimized/3b65d59f6b650545-1280-q88.webp 1280w" sizes="(max-width:700px) calc(100vw - 48px), 704px"><img src="./assets/translations/original/3b65d59f6b650545.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture><span class="media-play">▶ 在 YouTube 观看</span></a>
+<figcaption>别再一直盯着 Agent 工作</figcaption></figure>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>Once you have the process down, you’re ready to expand your loop engineering. The verification loop creation process is consistent, no matter what you’re automating or in what environment:</p>
+</div><div class="cell cn">
+<p>熟悉这套做法后，就可以把验证循环用到更多地方。不管要自动化什么，也不管在哪种环境里，创建验证循环的步骤都一样：</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<ol><li>Pick the manual follow-up you did most often this week.</li><li>Try out the built-in /verify skill first and see if it helps your process.</li><li>Write the procedure in plain English, the way you&#x27;d hand it to a new teammate on day one.</li><li>Hand it to skill-creator, or drop the markdown file in .claude/skills/ yourself.</li><li>Invoke it on a new task and confirm the check runs as part of the output, iterate if needed.</li><li>Experiment with skill chaining to create an end-to-end verification flow.</li></ol>
+</div><div class="cell cn">
+<ol><li>选出这周做得最频繁的一项手动复查。</li><li>先试试内置的 <code>/verify</code> Skill，看它对现有流程有没有帮助。</li><li>用直白的话写下步骤，就像给第一天入职的同事交代工作。</li><li>交给 <code>skill-creator</code>，或者自己把 Markdown 文件放到 <code>.claude/skills/</code> 下。</li><li>找一个新任务调用 Skill，确认输出里确实执行了检查；有问题就改了再试。</li><li>尝试把多个 Skill 串起来，做成端到端的验证流程。</li></ol>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p>The more you can encode for Claude to follow, the more often Claude&#x27;s response will land closer to what you want on the very first try. The corrections you no longer have to fiddle with now free up your attention for the individual and exclusive work that no skill can write down for you.</p>
+</div><div class="cell cn">
+<p>把能写清楚的检查交给 Claude，它的第一次结果就更常接近你的预期。省下反复修正的精力，可以用在那些必须由你亲自判断、没法事先写进 Skill 的工作上。</p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p><strong><em>Get started with verification loops in <a href="https://www.anthropic.com/product/claude-code">Claude Code</a></em></strong>.</p>
+</div><div class="cell cn">
+<p><strong><em>现在就可以用 <a href="https://www.anthropic.com/product/claude-code">Claude Code</a> 搭建验证循环。</em></strong></p>
+</div></section>
+
+<section class="pair"><div class="cell en" lang="en">
+<p><em>This article was written by Delba de Oliveira, a member of the Claude Code team.</em></p>
+</div><div class="cell cn">
+<p><em>本文由 Claude Code 团队成员 Delba de Oliveira 撰写。</em></p>
+</div></section>
+
+</main><!-- site:comments:start --><section id="comments" class="comments" aria-label="文章评论"><h2>评论</h2><div class="giscus"></div><p class="comments-status">评论由 GitHub Discussions 提供。</p></section><!-- site:comments:end --><!-- site:comment-scripts:start --><script src="./comments-config.js?v=2"></script><script src="./comments.js?v=6" defer></script><!-- site:comment-scripts:end -->
+<footer class="source-footer">来源：<a href="https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills" target="_blank" rel="noopener noreferrer">Delba de Oliveira 在 Claude 发布的文章</a>（2026-07-22）。翻译：zwhu。</footer>
+<div class="progress" aria-hidden="true"></div>
+<script>
+const mode=document.getElementById('mode'),size=document.getElementById('size');
+mode.addEventListener('click',()=>{const on=document.body.classList.toggle('single');mode.setAttribute('aria-pressed',String(on));mode.textContent=on?'恢复左右对照':'只看中文';});
+size.addEventListener('click',()=>{const on=document.body.classList.toggle('large');size.setAttribute('aria-pressed',String(on));size.textContent=on?'恢复字号':'放大字号';});
+document.getElementById('print').addEventListener('click',()=>window.print());
+function progress(){const d=document.documentElement;document.querySelector('.progress').style.width=(d.scrollHeight>d.clientHeight?100*d.scrollTop/(d.scrollHeight-d.clientHeight):100)+'%';}
+addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);progress();
+</script>
+<!-- site:analytics:start --><!-- Cloudflare Web Analytics --><script async type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c6667d9ae98e4234bba57cd49d2353f9"}'></script><!-- End Cloudflare Web Analytics --><!-- site:analytics:end --></body>
+</html>

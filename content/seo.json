@@ -99,6 +99,20 @@
         "datePublished": "2026-11-01"
       }
     },
+    "building-verification-loops-in-claude-code-with-skills.html": {
+      "description": "Delba de Oliveira《用 Skill 为 Claude Code 搭建验证循环》全文英中对照翻译，介绍如何把手动检查写成 Skill 并在本地或 PR 中运行。",
+      "datePublished": "2026-07-22",
+      "author": {
+        "name": "Delba de Oliveira"
+      },
+      "translationOfWork": {
+        "@type": "Article",
+        "name": "Building verification loops in Claude Code with skills",
+        "url": "https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills",
+        "inLanguage": "en",
+        "datePublished": "2026-07-22"
+      }
+    },
     "the-bitter-lesson-for-agent-memory.html": {
       "description": "Arjun Kumar《Agent 记忆的苦涩教训》全文英中对照翻译，比较原始事件日志与专用记忆系统的评测表现，介绍热缓存、索引和事件日志三层设计。",
       "datePublished": "2026-12-02",
