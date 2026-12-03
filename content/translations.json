@@ -1,5 +1,11 @@
 [
   {
+    "path": "building-verification-loops-in-claude-code-with-skills.html",
+    "title": "用 Skill 为 Claude Code 搭建验证循环",
+    "excerpt": "把反复做的手动检查写成 Skill，让 Claude 自己检查、修复，再验证。文章用四个例子说明如何独立运行检查、嵌入现有 Skill、串联多个 Skill，或让每个 PR 都执行检查。",
+    "labels": ["Delba de Oliveira", "英中对照"]
+  },
+  {
     "path": "the-bitter-lesson-for-agent-memory.html",
     "title": "Agent 记忆的苦涩教训",
     "excerpt": "让 Agent 自己用 SQL 和全文搜索查原始日志，效果如何？Arjun Kumar 用五项评测比较原始日志与专用记忆系统，并提出由热缓存、索引和事件日志组成的三层设计。",
