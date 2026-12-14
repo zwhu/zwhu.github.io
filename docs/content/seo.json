@@ -230,6 +230,24 @@
     "blog-workflow.html": {
       "description": "我只定题、看两次稿、点合并，其余交给 Agent 和 GitHub。和 Agent 合写博客的九步流程，五个让它管用的做法，以及每一步具体怎么做。",
       "datePublished": "2026-11-03"
+    },
+    "learn-fts5.html": {
+      "description": "从十万条笔记的搜索卡顿出发，借静态结构图、SVG 动图与实时建模实验，一步步拆开 SQLite FTS5 倒排索引、中文 trigram 分词、MATCH 语法、BM25 手算打分与外部内容表落地。",
+      "datePublished": "2026-12-13"
+    },
+    "sqlite-fts5-bilingual.html": {
+      "description": "SQLite 官方 FTS5 全文检索核心文档英中逐段对照导读：覆盖虚拟表创建、MATCH 查询语法、BM25 打分公式与负分排序、unicode61 与中文 trigram 分词器、外部内容表触发器同步及 optimize 维护命令，附零基础译注。",
+      "datePublished": "2026-12-13",
+      "author": {
+        "name": "SQLite Authors",
+        "url": "https://www.sqlite.org/"
+      },
+      "translationOfWork": {
+        "@type": "Article",
+        "name": "SQLite FTS5 Extension",
+        "url": "https://www.sqlite.org/fts5.html",
+        "inLanguage": "en"
+      }
     }
   }
 }

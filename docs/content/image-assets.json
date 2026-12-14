@@ -271,6 +271,75 @@
         }
       ]
     },
+    "assets/learning/fts5-bm25-scene.jpg": {
+      "width": 1344,
+      "height": 756,
+      "sha256": "276e35e076e8aaf9037962d09c830fd8275b52589c8d3ebc811aea7b0020762d",
+      "bytes": 457043,
+      "variants": [
+        {
+          "path": "assets/optimized/276e35e076e8aaf9-640-q88.webp",
+          "width": 640,
+          "bytes": 17216
+        },
+        {
+          "path": "assets/optimized/276e35e076e8aaf9-1024-q88.webp",
+          "width": 1024,
+          "bytes": 31802
+        },
+        {
+          "path": "assets/optimized/276e35e076e8aaf9-1344-q88.webp",
+          "width": 1344,
+          "bytes": 48890
+        }
+      ]
+    },
+    "assets/learning/fts5-cover.jpg": {
+      "width": 1152,
+      "height": 864,
+      "sha256": "192dd28555ac0b39b64b8ae5587c20d0181290497f3b7d9f391e5a3b69a67023",
+      "bytes": 530852,
+      "variants": [
+        {
+          "path": "assets/optimized/192dd28555ac0b39-640-q88.webp",
+          "width": 640,
+          "bytes": 29318
+        },
+        {
+          "path": "assets/optimized/192dd28555ac0b39-1024-q88.webp",
+          "width": 1024,
+          "bytes": 59486
+        },
+        {
+          "path": "assets/optimized/192dd28555ac0b39-1152-q88.webp",
+          "width": 1152,
+          "bytes": 80592
+        }
+      ]
+    },
+    "assets/learning/fts5-hero.jpg": {
+      "width": 1344,
+      "height": 756,
+      "sha256": "d7c4f7161b23d838f12bc349fcb90ead2c1a3b41ea3ce40398110f9f8558e193",
+      "bytes": 515069,
+      "variants": [
+        {
+          "path": "assets/optimized/d7c4f7161b23d838-640-q88.webp",
+          "width": 640,
+          "bytes": 22606
+        },
+        {
+          "path": "assets/optimized/d7c4f7161b23d838-1024-q88.webp",
+          "width": 1024,
+          "bytes": 43862
+        },
+        {
+          "path": "assets/optimized/d7c4f7161b23d838-1344-q88.webp",
+          "width": 1344,
+          "bytes": 66656
+        }
+      ]
+    },
     "assets/superagent/original/fig12.png": {
       "width": 1009,
       "height": 822,

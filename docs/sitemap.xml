@@ -181,6 +181,9 @@
     <loc>https://zwhu.github.io/learn-aime-paper.html</loc>
   </url>
   <url>
+    <loc>https://zwhu.github.io/learn-fts5.html</loc>
+  </url>
+  <url>
     <loc>https://zwhu.github.io/learn-llm-study.html</loc>
   </url>
   <url>
@@ -194,6 +197,9 @@
   </url>
   <url>
     <loc>https://zwhu.github.io/shipping-with-claude-code.html</loc>
+  </url>
+  <url>
+    <loc>https://zwhu.github.io/sqlite-fts5-bilingual.html</loc>
   </url>
   <url>
     <loc>https://zwhu.github.io/superagent-botmux.html</loc>

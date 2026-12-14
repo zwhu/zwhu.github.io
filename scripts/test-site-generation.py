@@ -113,8 +113,8 @@ class SiteGenerationTests(unittest.TestCase):
         output = {path.name: text for path, text in Site(root).outputs().items()}
         for filename in ['index.html', 'learning.html']:
             self.assertIn('href="./learn-new-course.html"', output[filename])
-        self.assertIn('全部 7 篇 →', output['index.html'])
-        self.assertIn('07 篇', output['learning.html'])
+        self.assertIn(f'全部 {len(data)} 篇 →', output['index.html'])
+        self.assertIn(f'{len(data):02} 篇', output['learning.html'])
 
     def test_article_can_be_hidden_from_home_without_leaving_archive(self):
         root = self.fixture()

@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SQLite FTS5 全文检索：从零到生产实战 · 交互式学习 · zwhu</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./archive.css"><link rel="stylesheet" href="./assets/learning/fts5.css"><link rel="stylesheet" href="./learning.css"><link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<!-- SEO:start -->
+<meta name="description" content="从十万条笔记的搜索卡顿出发，借静态结构图、SVG 动图与实时建模实验，一步步拆开 SQLite FTS5 倒排索引、中文 trigram 分词、MATCH 语法、BM25 手算打分与外部内容表落地。">
+<link rel="canonical" href="https://zwhu.github.io/learn-fts5.html">
+<meta name="author" content="zwhu">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zwhu 的技术博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="SQLite FTS5 全文检索：从零到生产实战 · 交互式学习 · zwhu">
+<meta property="og:description" content="从十万条笔记的搜索卡顿出发，借静态结构图、SVG 动图与实时建模实验，一步步拆开 SQLite FTS5 倒排索引、中文 trigram 分词、MATCH 语法、BM25 手算打分与外部内容表落地。">
+<meta property="og:url" content="https://zwhu.github.io/learn-fts5.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SQLite FTS5 全文检索：从零到生产实战 · 交互式学习 · zwhu">
+<meta name="twitter:description" content="从十万条笔记的搜索卡顿出发，借静态结构图、SVG 动图与实时建模实验，一步步拆开 SQLite FTS5 倒排索引、中文 trigram 分词、MATCH 语法、BM25 手算打分与外部内容表落地。">
+<meta name="twitter:site" content="@zwhu__">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zwhu.github.io/#website","url":"https://zwhu.github.io/","name":"zwhu 的技术博客","inLanguage":"zh-CN","publisher":{"@id":"https://zwhu.github.io/#author"}},{"@type":"Person","@id":"https://zwhu.github.io/#author","name":"zwhu","url":"https://zwhu.github.io/about.html","sameAs":["https://github.com/zwhu","https://x.com/zwhu__"]},{"@type":"WebPage","@id":"https://zwhu.github.io/learn-fts5.html#webpage","url":"https://zwhu.github.io/learn-fts5.html","name":"SQLite FTS5 全文检索：从零到生产实战 · 交互式学习 · zwhu","description":"从十万条笔记的搜索卡顿出发，借静态结构图、SVG 动图与实时建模实验，一步步拆开 SQLite FTS5 倒排索引、中文 trigram 分词、MATCH 语法、BM25 手算打分与外部内容表落地。","inLanguage":"zh-CN","isPartOf":{"@id":"https://zwhu.github.io/#website"},"mainEntity":{"@id":"https://zwhu.github.io/learn-fts5.html#article"}},{"@type":"BlogPosting","@id":"https://zwhu.github.io/learn-fts5.html#article","url":"https://zwhu.github.io/learn-fts5.html","headline":"SQLite FTS5 全文检索：从零到生产实战","description":"从十万条笔记的搜索卡顿出发，借静态结构图、SVG 动图与实时建模实验，一步步拆开 SQLite FTS5 倒排索引、中文 trigram 分词、MATCH 语法、BM25 手算打分与外部内容表落地。","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://zwhu.github.io/learn-fts5.html#webpage"},"author":{"@id":"https://zwhu.github.io/#author"},"publisher":{"@id":"https://zwhu.github.io/#author"},"datePublished":"2026-12-13"}]}</script>
+<!-- SEO:end -->
+</head>
+<body class="learning-page">
+<a class="skip-link" href="#main">跳到正文</a>
+<!-- site:header:start --><header class="site-header"><a class="brand" href="./index.html">zwhu<span>.</span></a><nav aria-label="主导航"><a href="./index.html#writing">思考</a><a href="./translations.html">翻译留档</a><a href="./learning.html" aria-current="location">交互式学习</a><a href="./about.html">关于</a></nav></header><!-- site:header:end -->
+<main id="main" class="learning-main">
+<article class="learning-article">
+
+<div class="learning-content lesson-fts5">
+<header class="fts5-hero">
+  <div class="fts5-hero-copy">
+    <a class="back fts5-back" href="./learning.html">← 交互式学习</a>
+    <p class="eyebrow">INTERACTIVE COURSE · SQLITE FTS5</p>
+    <h1>SQLite FTS5 全文检索：<br>从零到生产实战</h1>
+    <p class="fts5-hero-lead">假设你正在做一款本地笔记软件、个人博客搜索或 AI Agent 记忆库，SQLite 里攒了 10 万条中英混排记录。顺着下面 6 个递进问题边拨动动态 SVG 画布边实操，你能独立建出支持中文的 FTS5 索引、写出精准的 <code>MATCH</code> 查询、手算并调优 <code>bm25()</code> 排序权重，并在生产环境省下一半磁盘空间。</p>
+    <p class="meta">SQLite · 全文检索与图形化建模 · 整理于 2026-12-13</p>
+    <p class="lesson-source">
+      <span>官方依据：SQLite FTS5 Extension（Public Domain）</span>
+      <a href="./sqlite-fts5-bilingual.html">本站中英对照导读 →</a>
+      <a href="https://www.sqlite.org/fts5.html" target="_blank" rel="noopener noreferrer">SQLite 官方原文 ↗</a>
+    </p>
+  </div>
+  <figure class="fts5-cover-figure">
+    <picture data-image-asset="assets/learning/fts5-cover.jpg"><source type="image/webp" srcset="./assets/optimized/192dd28555ac0b39-640-q88.webp 640w, ./assets/optimized/192dd28555ac0b39-1024-q88.webp 1024w, ./assets/optimized/192dd28555ac0b39-1152-q88.webp 1152w" sizes="(max-width:560px) calc(100vw - 44px), (max-width:1599px) 704px, 960px"><img src="./assets/learning/fts5-cover.jpg" alt="微缩检索引擎图书馆剖面插画：笔记全文经分词切片机送入 FTS5 倒排词典抽屉柜，抽出命中卡片送上 BM25 排序天平" loading="lazy" width="1152" height="864" decoding="async"></picture>
+  </figure>
+</header>
+
+<div data-lesson-main>
+<nav class="fts5-float-toc" data-fts5-toc aria-label="学习路线导航">
+  <div class="fts5-toc-head">
+    <span class="fts5-toc-label">学习路线</span>
+    <span class="fts5-toc-progress" data-fts5-toc-progress>6 步通关</span>
+  </div>
+  <div class="fts5-toc-list">
+    <a class="fts5-toc-link is-active" href="#s1-why-fts5" aria-current="location">
+      <span class="fts5-toc-num">01</span>
+      <span class="fts5-toc-text">
+        <strong class="fts5-toc-title">搜索为什么会慢？</strong>
+        <small class="fts5-toc-sub">LIKE 逐行翻书 vs FTS5 词典直达</small>
+      </span>
+    </a>
+    <a class="fts5-toc-link" href="#s2-tokenizer">
+      <span class="fts5-toc-num">02</span>
+      <span class="fts5-toc-text">
+        <strong class="fts5-toc-title">句子怎么拆成词？</strong>
+        <small class="fts5-toc-sub">空格切词的盲区与中文 trigram 滑窗</small>
+      </span>
+    </a>
+    <a class="fts5-toc-link" href="#s3-match-syntax">
+      <span class="fts5-toc-num">03</span>
+      <span class="fts5-toc-text">
+        <strong class="fts5-toc-title">怎么搜才又快又准？</strong>
+        <small class="fts5-toc-sub">三行 SQL 建表与 MATCH 组合检索</small>
+      </span>
+    </a>
+    <a class="fts5-toc-link" href="#s4-bm25">
+      <span class="fts5-toc-num">04</span>
+      <span class="fts5-toc-text">
+        <strong class="fts5-toc-title">搜出多条谁排第一？</strong>
+        <small class="fts5-toc-sub">四步拆解 BM25 打分与负分排序</small>
+      </span>
+    </a>
+    <a class="fts5-toc-link" href="#s5-production">
+      <span class="fts5-toc-num">05</span>
+      <span class="fts5-toc-text">
+        <strong class="fts5-toc-title">怎么存得省、写得快？</strong>
+        <small class="fts5-toc-sub">不存双份原文与索引小段合并</small>
+      </span>
+    </a>
+    <a class="fts5-toc-link" href="#s6-quiz">
+      <span class="fts5-toc-num">06</span>
+      <span class="fts5-toc-text">
+        <strong class="fts5-toc-title">实战自测与一页速查</strong>
+        <small class="fts5-toc-sub">5 道检验题、SQL 速查表与中英术语</small>
+      </span>
+    </a>
+  </div>
+  <a class="fts5-toc-bilingual" href="./sqlite-fts5-bilingual.html">配套官方中英文档 →</a>
+</nav>
+
+<!-- ==================== 01 搜索为什么会慢？ ==================== -->
+<section class="fts5-section" id="s1-why-fts5">
+<div class="fts5-sec-head">
+  <div class="eyebrow">01 · FULL SCAN VS INVERTED INDEX</div>
+  <h2>01 搜索为什么会慢？</h2>
+  <p class="fts5-sec-sub"><code>LIKE '%关键词%'</code> 逐行翻完十万页 vs <code>FTS5</code> 查书末目录直达命中页</p>
+</div>
+
+<div class="fts5-prose">
+<p>先看一个每天都会发生的场景：你的笔记表 <code>notes</code> 攒到了 10 万行（约 80 MB 文本），用户在搜索框输入“倒排索引”。直觉写法是下面这句 SQL：</p>
+<pre><code>SELECT id, title FROM notes WHERE body LIKE '%倒排索引%';</code></pre>
+<p>几千条数据时它还能应付，到了十万条就会明显卡顿。即便你提前在 <code>body</code> 列建过普通索引（<code>CREATE INDEX</code>），前面带百分号的 <code>%倒排索引%</code> 也用不上——普通 B-Tree 索引像按拼音首字母排好的电话簿，查“张%”能直接翻到 Z 区，查“名字里带伟字的人”却不知道首字母在哪，只能退回<strong>全表扫描（Full-Table Scan）</strong>，从第 1 行读到第 10 万行逐字比对。</p>
+<p>除了慢，<code>LIKE</code> 还缺三项搜索刚需：用户搜两个词时得手拼一长串 <code>AND body LIKE ...</code>；命中的几百条记录没有相关性高低，只能按时间硬排；想在结果列表展示命中词前后的高亮摘要，还得把整篇长文拉回业务代码自己切字符串。</p>
+</div>
+
+<figure class="fts5-figure">
+<picture data-image-asset="assets/learning/fts5-hero.jpg"><source type="image/webp" srcset="./assets/optimized/d7c4f7161b23d838-640-q88.webp 640w, ./assets/optimized/d7c4f7161b23d838-1024-q88.webp 1024w, ./assets/optimized/d7c4f7161b23d838-1344-q88.webp 1344w" sizes="(max-width:560px) calc(100vw - 44px), (max-width:1599px) 704px, 960px"><img src="./assets/learning/fts5-hero.jpg" alt="全表扫描 LIKE &#x27;%索引%&#x27; 逐页核对全文与 FTS5 倒排词典直达命中页位置的中文对比图" loading="lazy" width="1344" height="756" decoding="async"></picture>
+<figcaption>倒排词典按词项字节顺序组织，定位词条耗时只取决于词表规模，不随总行数线性增长。</figcaption>
+</figure>
+
+<div class="fts5-prose">
+<p>怎么不用每次从头翻到尾？看一眼我们平时怎么存笔记就明白了。假设你存了三篇菜谱：第 1 篇写“番茄炒蛋做法”，第 2 篇写“青椒炒肉做法”，第 3 篇写“番茄牛腩做法”。普通数据库表是按<strong>「第几篇 → 里面写了什么」</strong>顺着存的，所以找“哪几篇有番茄”只能一篇篇拆开看。</p>
+<p>开启 SQLite 内置的 <strong>FTS5（全文检索模块）</strong> 后，每次你保存一篇新笔记，它都会在幕后自动把句子拆成词，再<strong>把查找方向倒过来</strong>，整理出一张<strong>「哪个词 → 出现在第几篇」</strong>的速查目录（比如：<code>番茄 → 第 1 篇、第 3 篇</code>）。<strong>就因为把“按篇找词”倒过来变成了“按词找篇”，这张目录才起名叫“倒排索引（Inverted Index）”</strong>；每个词后面挂着的那串篇号名单，就叫<strong>倒排链表（Posting List）</strong>。（落盘时它还会在篇号旁顺手记下“这是文中的第几个词”，留着后面给命中词标红或判断两词是否紧挨，现阶段先不用管它。）</p>
+</div>
+
+<div class="fts5-svg-card">
+<div class="fts5-svg-title">保存笔记时发生了什么：把「按篇存全文」倒过来整理成「按词查篇号」</div>
+<div class="fts5-svg-scroll" tabindex="0" aria-label="保存笔记时建立倒排目录的示意图">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 236" role="img" aria-label="左边三篇菜谱笔记按第1篇、第2篇、第3篇顺着存全文，保存时自动拆词并倒过来归档成右边的关键词目录：番茄对应第1篇和第3篇，炒蛋对应第1篇，青椒对应第2篇">
+  <defs>
+    <marker id="fts5-arr-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#a64335" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="236" fill="#faf8f3"/>
+  <rect x="12" y="14" width="302" height="208" rx="5" fill="#f0ede6" stroke="#e6e2da"/>
+  <text x="26" y="38" font-size="13" font-weight="600" fill="#292825">平时顺着存：第几篇 → 写了什么</text>
+  <line x1="24" y1="48" x2="302" y2="48" stroke="#e6e2da"/>
+  <rect x="24" y="60" width="278" height="38" rx="4" fill="#faf8f3" stroke="#a64335"/>
+  <text x="36" y="84" font-size="12.5" fill="#292825"><tspan font-weight="600" fill="#a64335">第 1 篇</tspan>   <tspan fill="#a64335" font-weight="600">番茄</tspan> · 炒蛋 · 做法</text>
+  <rect x="24" y="106" width="278" height="38" rx="4" fill="#faf8f3" stroke="#e6e2da"/>
+  <text x="36" y="130" font-size="12.5" fill="#292825"><tspan font-weight="600" fill="#77746e">第 2 篇</tspan>   青椒 · 炒肉 · 做法</text>
+  <rect x="24" y="152" width="278" height="38" rx="4" fill="#faf8f3" stroke="#a64335"/>
+  <text x="36" y="176" font-size="12.5" fill="#292825"><tspan font-weight="600" fill="#a64335">第 3 篇</tspan>   <tspan fill="#a64335" font-weight="600">番茄</tspan> · 牛腩 · 做法</text>
+  <text x="26" y="210" font-size="11" fill="#77746e">没有目录时，找“番茄”只能把 3 篇全拆开读</text>
+
+  <path d="M 324 118 H 396" fill="none" stroke="#a64335" stroke-width="1.6" marker-end="url(#fts5-arr-1)"/>
+  <text x="360" y="98" font-size="11" fill="#a64335" font-weight="600" text-anchor="middle">保存时拆词</text>
+  <text x="360" y="136" font-size="11" fill="#77746e" text-anchor="middle">把方向倒过来</text>
+
+  <rect x="408" y="14" width="340" height="208" rx="5" fill="#f0ede6" stroke="#e6e2da"/>
+  <text x="422" y="38" font-size="13" font-weight="600" fill="#292825">FTS5 倒排目录：哪个词 → 在第几篇</text>
+  <line x1="420" y1="48" x2="736" y2="48" stroke="#e6e2da"/>
+  <rect x="420" y="60" width="316" height="36" rx="4" fill="#faf8f3" stroke="#a64335"/>
+  <text x="434" y="83" font-size="12.5" font-weight="600" fill="#a64335">「番茄」</text>
+  <text x="504" y="83" font-size="12" fill="#292825">→  第 1 篇、第 3 篇</text>
+  <rect x="420" y="104" width="316" height="32" rx="4" fill="#faf8f3" stroke="#e6e2da"/>
+  <text x="434" y="125" font-size="12" fill="#292825">「炒蛋」</text>
+  <text x="504" y="125" font-size="12" fill="#77746e">→  第 1 篇</text>
+  <rect x="420" y="142" width="316" height="32" rx="4" fill="#faf8f3" stroke="#e6e2da"/>
+  <text x="434" y="163" font-size="12" fill="#292825">「青椒」</text>
+  <text x="504" y="163" font-size="12" fill="#77746e">→  第 2 篇</text>
+  <text x="422" y="206" font-size="11.5" fill="#292825">以后搜“番茄”，查这一行就直取 <tspan fill="#a64335" font-weight="600">第 1、3 篇</tspan>（跳过第 2 篇）</text>
+</svg>
+</div>
+</div>
+
+<div class="fts5-lab-wrap">
+<div class="fts5-lab-header">
+  <span class="eyebrow">INTERACTIVE CANVAS 01 · SEARCH RACE</span>
+  <p class="fts5-lab-caption">先在 <code>6 Docs · 看清原理</code> 看清逐篇扫描与查词典的动作，再切到 <code>400 Docs · 海量矩阵</code>（或点 <code>0 hits</code>），对比左侧 <code>LIKE</code> 耗费 4.5 秒逐格扫完 400 篇与右侧 <code>FTS5</code> 0.45 秒飞线直达命中格的 10 倍差距。</p>
+</div>
+<div id="fts5-anim-scan" class="fts5-lab-mount" aria-label="全表扫描与倒排索引实时竞速画布"></div>
+</div>
+
+<aside class="fts5-cite" aria-label="SQLite 官方文档摘录：Overview of FTS5">
+<div class="fts5-cite-head">
+<span>官方原文对照 · 1. Overview of FTS5</span>
+<a href="./sqlite-fts5-bilingual.html#sec-overview">阅读完整双语章节 →</a>
+</div>
+<div class="fts5-cite-grid">
+<div class="fts5-cite-en" lang="en">FTS5 is an SQLite virtual table module that provides full-text search functionality to database applications. In their most elementary form, full-text search engines allow the user to efficiently search a large collection of documents for the subset that contain one or more instances of a search term.</div>
+<div class="fts5-cite-zh">FTS5 是 SQLite 的一个虚拟表模块，为数据库应用提供全文检索功能。在最基础的形态下，全文检索引擎能让用户从海量文档集合中，高效找出包含一个或多个检索词的文档子集。</div>
+</div>
+</aside>
+</section>
+
+<!-- ==================== 02 句子怎么拆成词？ ==================== -->
+<section class="fts5-section" id="s2-tokenizer">
+<div class="fts5-sec-head">
+  <div class="eyebrow">02 · TOKENIZERS &amp; SLIDING WINDOW</div>
+  <h2>02 句子怎么拆成词？</h2>
+  <p class="fts5-sec-sub">英文默认空格切词的盲区，以及中文 <code>trigram</code> 三字滑动取景框怎么破局</p>
+</div>
+
+<div class="fts5-prose">
+<p>倒排目录能不能搜到内容，全看保存文章和执行搜索时怎么把一句话切成词。负责切词的组件叫<strong>分词器（Tokenizer）</strong>：只有保存时切出的词块与搜索时切出的词块对得上，目录才能命中。</p>
+<p>这也是中文新手用 FTS5 最容易踩的坑：<strong>如果不指定分词器，FTS5 默认使用面向西文的 <code>unicode61</code>，搜中文十有八九返回 0 条。</strong>原因很直观——英文单词之间天然有空格，<code>unicode61</code> 靠空格落刀（<code>porter</code> 则在此基础上把英文 <code>running</code> 削去词尾变成 <code>run</code>）；而中文句子中间没有空格，<code>unicode61</code> 会把整串连续汉字粘成一个巨型长词塞进目录！</p>
+<p>怎么不装任何外部插件就搜中文？从 SQLite 3.34.0 起内置了 <strong><code>trigram</code>（三字符滑窗分词器）</strong>：它不看空格，拿一个<strong>宽 3 格的取景框</strong>从左到右一格一格滑动，每滑一格就切出一块 3 字积木（比如<code>“全文检索”</code>切出 <code>[全文检]</code> + <code>[文检索]</code>）。在下方画布里点一下播放，亲眼看看这把“3 格滑窗”是怎么切词的，再点一下 2 个字符的 <code>"AI"</code> 看看会发生什么：</p>
+</div>
+
+<div class="fts5-lab-wrap">
+<div class="fts5-lab-header">
+  <span class="eyebrow">INTERACTIVE CANVAS 02 · SLIDING WINDOW TOKENIZER</span>
+  <p class="fts5-lab-caption">切换预设词或输入任意文本点击播放，对比上方空格切刀（粘连中文）与下方 <code>trigram</code> 三格红色滑动取景框。</p>
+</div>
+<div id="fts5-tokenizer-lab" class="fts5-lab-mount" aria-label="分词器动态滑窗切词画布"></div>
+</div>
+
+<div class="fts5-prose">
+<h3><code>trigram</code> 的唯一物理边界：1~2 字短词怎么兜底？</h3>
+<p>刚才在画布里选 <code>"AI"</code> 时你已经看到了：3 格取景框套在只有 2 个字符的词上会空出一格，<strong>产出 0 块积木</strong>。所以在 <code>trigram</code> 表上直接跑 <code>WHERE docs MATCH 'AI'</code> 或 <code>MATCH '检索'</code> 一定会返回空结果。</p>
+<p>零依赖的工程解法只需在代码里按字数分流：<strong>搜索词去空白后满 3 个字符走 <code>MATCH</code> + <code>bm25()</code> 排序；只有 1~2 个字符时降级走 <code>LIKE '%关键词%'</code> 兜底</strong>（在 <code>trigram</code> 表上写满 3 字的 <code>LIKE '%全文检索%'</code> 也会自动走索引加速，不满 3 字则安全回退扫描，绝不漏数据）：</p>
+<pre><code>-- 搜索词长度 &gt;= 3：走 FTS5 倒排索引与 BM25 排序
+SELECT rowid, title, bm25(docs) AS score
+FROM docs
+WHERE docs MATCH '全文检索'
+ORDER BY score;
+
+-- 搜索词长度为 1~2（如 'AI' 或 '检索'）：降级走 LIKE 兜底，确保不漏结果
+SELECT rowid, title
+FROM docs
+WHERE title LIKE '%AI%' OR body LIKE '%AI%';</code></pre>
+</div>
+
+<aside class="fts5-cite" aria-label="SQLite 官方文档摘录：Trigram Tokenizer">
+<div class="fts5-cite-head">
+<span>官方原文对照 · 4.3.4 The Trigram Tokenizer</span>
+<a href="./sqlite-fts5-bilingual.html#sec-tokenizers">阅读完整双语章节 →</a>
+</div>
+<div class="fts5-cite-grid">
+<div class="fts5-cite-en" lang="en">The trigram tokenizer extends FTS5 to support substring matching in general, instead of the usual token matching. Substrings consisting of fewer than 3 unicode characters do not match any rows when used with a full-text query. If a LIKE or GLOB pattern does not contain at least one sequence of non-wildcard unicode characters (of 3 or more characters), FTS5 falls back to a linear scan of the entire table.</div>
+<div class="fts5-cite-zh">trigram 分词器将 FTS5 从常规的按词匹配扩展为通用的子串匹配。少于 3 个 Unicode 字符的子串在全文查询（MATCH）中不会匹配任何行；若 LIKE 或 GLOB 模式中不包含至少一段 3 字符及以上的固定文本，FTS5 会自动回退为全表线性扫描。</div>
+</div>
+</aside>
+</section>
+
+<!-- ==================== 03 怎么搜才又快又准？ ==================== -->
+<section class="fts5-section" id="s3-match-syntax">
+<div class="fts5-sec-head">
+  <div class="eyebrow">03 · VIRTUAL TABLE &amp; VISUAL QUERY GATES</div>
+  <h2>03 怎么搜才又快又准？</h2>
+  <p class="fts5-sec-sub">三行 SQL 建出第一张 FTS5 虚拟表，用 <code>MATCH</code> 漏斗门与词距卡尺组合检索</p>
+</div>
+
+<div class="fts5-prose">
+<p>搞懂了倒排目录和 <code>trigram</code> 滑窗，下面直接复制这段 SQL 到任意 SQLite 终端，建表、插入五条记录并跑通带高亮摘要的相关性搜索：</p>
+<pre><code>-- 1. 创建 FTS5 虚拟表（注意：列名后面不要写 TEXT、INTEGER 或 PRIMARY KEY）
+CREATE VIRTUAL TABLE docs USING fts5(
+  title,
+  body,
+  category UNINDEXED,
+  tokenize = 'trigram'
+);
+
+-- 2. 像普通表一样插入数据（SQLite 会自动分配递增的隐藏主键 rowid）
+INSERT INTO docs(title, body, category) VALUES
+  ('SQLite FTS5 入门笔记', '倒排索引让全文检索告别全表扫描，倒排索引还能算相关性。', 'database'),
+  ('搜索引擎排序原理', 'BM25 利用词频饱和与篇幅标尺计算倒排索引命中质量。', 'search'),
+  ('日常运维记录', '今天备份了 SQLite 数据库文件，尚未开启慢查询日志。', 'ops'),
+  ('事务与并发模式', '开启 WAL 日志模式后，本地并发读写互不阻塞。', 'storage'),
+  ('客户端缓存清单', '离线缓存定期清理过期快照并校验文件完整性。', 'app');
+
+-- 3. 全文检索 + 相关性排序 + 高亮与摘要截取（返回 #1 score=-0.4286 排第一，#2 score=-0.3338 排第二）
+SELECT
+  rowid,
+  title,
+  ROUND(bm25(docs, 10.0, 1.0), 4) AS score,
+  highlight(docs, 1, '&lt;mark&gt;', '&lt;/mark&gt;') AS highlighted_body,
+  snippet(docs, 1, '&lt;mark&gt;', '&lt;/mark&gt;', '…', 16) AS short_excerpt
+FROM docs
+WHERE docs MATCH '倒排索引'
+ORDER BY bm25(docs, 10.0, 1.0);</code></pre>
+
+<h3>建表与辅助函数的三个要点</h3>
+<ul>
+<li><strong>什么是“虚拟表（Virtual Table）”？</strong> 你照常对它执行 <code>INSERT</code>、<code>UPDATE</code>、<code>DELETE</code> 和 <code>SELECT</code>；普通表按行号直接存整行字段，<code>USING fts5(...)</code> 则把读写请求交给 FTS5 模块，由它在后台自动维护保存倒排目录与文档长度的内部影子表。<strong>注意列名后面千万别写 <code>TEXT</code> 或 <code>PRIMARY KEY</code></strong>（FTS5 自带隐藏整数主键 <code>rowid</code>，多写类型会报语法错）。</li>
+<li><strong><code>UNINDEXED</code> 有什么用？</strong> 像分类、URL、时间戳这类只需跟着结果读出来、不需要搜的列，标上 <code>UNINDEXED</code> 后<strong>不拆词进目录，也不计入文档长度</strong>，省空间又防杂乱字符干扰打分。</li>
+<li><strong><code>highlight()</code> 与 <code>snippet()</code> 怎么填参数？</strong> 第 1 个参数固定写表名 <code>docs</code>，第 2 个参数是 <code>0</code> 起算的列序号（<code>0</code> 是 <code>title</code>，<code>1</code> 是 <code>body</code>）。<code>highlight</code> 返回整列并给命中词包上标签；<code>snippet</code> 自动挑出命中词最密集的一小段（约 16 个词项）并在截断处补省略号 <code>'…'</code>。</li>
+</ul>
+</div>
+
+<div class="fts5-lab-wrap">
+<div class="fts5-lab-header">
+  <span class="eyebrow">INTERACTIVE CANVAS 03 · QUERY GATES &amp; DISTANCE RULER</span>
+  <p class="fts5-lab-caption">点击上方 5 种 <code>MATCH</code> 检索算子，观看文档小球如何通过 <code>AND / OR / NOT</code> 逻辑漏斗门，以及词距卡尺如何判定 <code>"短语"</code> 与 <code>NEAR</code>。</p>
+</div>
+<div id="fts5-query-lab" class="fts5-lab-mount" aria-label="MATCH 逻辑漏斗门与词距卡尺交互画布"></div>
+</div>
+
+<div class="fts5-prose">
+<h3><code>MATCH</code> 常用语法与避坑清单</h3>
+<p>写 <code>WHERE docs MATCH '表达式'</code> 时牢记三条铁律：① <strong><code>AND</code>、<code>OR</code>、<code>NOT</code>、<code>NEAR</code> 必须全部大写</strong>（小写 <code>or</code> 会被当成普通英文单词去搜）；② 圆括号前后不会自动补隐式 <code>AND</code>，组合条件须显式写 <code>'(a OR b) AND c'</code>；③ 词中带连字符 <code>-</code>（如 <code>"full-text"</code>、<code>"B-Tree"</code>）必须加双引号，否则 <code>-text</code> 会被误当作排除列语法报错。</p>
+</div>
+
+<div class="fts5-table-scroll">
+<table class="fts5-table">
+<thead>
+<tr>
+<th>检索意图</th>
+<th><code>MATCH</code> 表达式示例</th>
+<th>行为说明与避坑提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多词同时出现（隐式与）</td>
+<td><code>'sqlite 索引'</code> 或 <code>'sqlite AND 索引'</code></td>
+<td>空格默认等价于大写 <code>AND</code>（结合优先级比 <code>NOT</code> 更高），只放行同时含两词的文档。</td>
+</tr>
+<tr>
+<td>任一命中 / 排除某词</td>
+<td><code>'sqlite OR 磁盘'</code> / <code>'sqlite NOT 慢'</code></td>
+<td><code>NOT</code> 是二元差集（必须写 <code>'A NOT B'</code>，不能单独写 <code>'NOT B'</code>）。</td>
+</tr>
+<tr>
+<td>精确短语与特殊字符转义</td>
+<td><code>'"倒排索引"'</code> / <code>'"full-text search"'</code></td>
+<td>英文分词下双引号要求多词按原顺序紧邻；中文 <code>trigram</code> 或带连字符词用双引号锁定连续短语并转义 <code>-</code>。</td>
+</tr>
+<tr>
+<td>前缀匹配</td>
+<td><code>'token*'</code></td>
+<td><code>*</code> 必须放在双引号外，匹配以 <code>token</code> 开头的词（高频前缀检索建表时可配 <code>prefix='2 3'</code>）。</td>
+</tr>
+<tr>
+<td>邻近共现匹配</td>
+<td><code>'NEAR(sqlite index, 4)'</code></td>
+<td>要求两词中间相隔不超过 <code>4</code> 个无关词项（省略数字默认为 10）。<code>unicode61</code> 按单词计距，<code>trigram</code> 按三元切片计距。</td>
+</tr>
+<tr>
+<td>限定单列或多列搜索</td>
+<td><code>'title:FTS5'</code> / <code>'{title body}:FTS5'</code></td>
+<td>只在指定列匹配，也可加负号 <code>'-body:FTS5'</code> 排除某列。</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<aside class="fts5-cite" aria-label="SQLite 官方文档摘录：Full-text Query Syntax">
+<div class="fts5-cite-head">
+<span>官方原文对照 · 3.7 FTS5 Boolean Operators</span>
+<a href="./sqlite-fts5-bilingual.html#sec-query-syntax">阅读完整双语章节 →</a>
+</div>
+<div class="fts5-cite-grid">
+<div class="fts5-cite-en" lang="en">In order of precedence, from highest (tightest grouping) to lowest (loosest grouping), the operators are NOT, AND, and OR. Any sequence of phrases or NEAR groups separated only by whitespace are handled as if there were an implicit AND operator between each pair. Implicit AND operators are never inserted after or before an expression enclosed in parentheses.</div>
+<div class="fts5-cite-zh">按运算优先级从高（结合最紧）到低排列，布尔运算符依次为 NOT、AND 和 OR。仅由空白分隔的多个短语或 NEAR 组之间会自动视为存在隐式 AND 运算符；但圆括号括起的表达式前后绝不会自动插入隐式 AND。</div>
+</div>
+</aside>
+</section>
+
+<!-- ==================== 04 搜出多条谁排第一？ ==================== -->
+<section class="fts5-section" id="s4-bm25">
+<div class="fts5-sec-head">
+  <div class="eyebrow">04 · BM25 SCORING &amp; NEGATIVE RANK</div>
+  <h2>04 搜出多条谁排第一？</h2>
+  <p class="fts5-sec-sub">把吓人的 <code>BM25</code> 公式拆成四句人话，拖动滑块看三篇候选文档实时排座次</p>
+</div>
+
+<div class="fts5-prose">
+<p>搜出几十条结果后，怎么把最靠谱的那篇排在第一行？SQLite 内置的 <code>bm25()</code> 采用信息检索界经典的 <strong>Okapi BM25</strong> 公式：</p>
+</div>
+
+<div class="fts5-formula-box" role="region" aria-label="SQLite FTS5 BM25 完整计算公式">
+<div class="fts5-formula-label">SQLite FTS5 <code>bm25()</code> 实际执行的完整公式（内置固定参数 <code>k₁ = 1.2</code>，<code>b = 0.75</code>）</div>
+<div class="fts5-formula-eq">
+<span class="fts5-f-neg">−1 ×</span>
+<span class="fts5-f-sum">∑<sub>i</sub></span>
+<span class="fts5-f-idf">IDF(q<sub>i</sub>)</span>
+<span>×</span>
+<span class="fts5-f-frac">
+<span class="fts5-f-num">f(q<sub>i</sub>, D) × (k₁ + 1)</span>
+<span class="fts5-f-den">f(q<sub>i</sub>, D) + k₁ × (1 − b + b × |D| / avgdl)</span>
+</span>
+</div>
+<p class="fts5-formula-plain"><strong>别被求和号 <code>∑</code> 与双层分式唬住！</strong><code>∑</code> 只是“搜了多个词就把每个词的得分加起来”。对每一个搜索词，公式只做四件符合直觉的小事：① 同一词重复多次时加分封顶（<code>k₁</code>）；② 罕见词比口水词单价更高（<code>IDF</code>）；③ 啰嗦长文按篇幅稀释（<code>b</code>）；④ 最后乘 <code>-1</code> 方便 SQL 默认升序把第一名排最上面。</p>
+</div>
+
+<figure class="fts5-figure">
+<picture data-image-asset="assets/learning/fts5-bm25-scene.jpg"><source type="image/webp" srcset="./assets/optimized/276e35e076e8aaf9-640-q88.webp 640w, ./assets/optimized/276e35e076e8aaf9-1024-q88.webp 1024w, ./assets/optimized/276e35e076e8aaf9-1344-q88.webp 1344w" sizes="(max-width:560px) calc(100vw - 44px), (max-width:1599px) 704px, 960px"><img src="./assets/learning/fts5-bm25-scene.jpg" alt="BM25 三个核心直觉中文图解：1. 词频饱和 k1 边际递减，2. 稀有词权重 IDF 天平，3. 篇幅公平标尺 b" loading="lazy" width="1344" height="756" decoding="async"></picture>
+<figcaption>SQLite FTS5 内置固定参数 <code>k₁ = 1.2</code>、<code>b = 0.75</code>，最终再将总分乘以 <code>-1</code> 以适配 SQL 默认升序排序。</figcaption>
+</figure>
+
+<div class="fts5-lab-wrap">
+<div class="fts5-lab-header">
+  <span class="eyebrow">INTERACTIVE CANVAS 04 · UNIFIED BM25 SANDBOX</span>
+  <p class="fts5-lab-caption">拖动下方 4 个核心滑块，观察左半区词频饱和曲线如何升降天花板，以及右半区三篇典型文档（标题短文 vs 刷词水文 vs 啰嗦长文）如何实时交换排名并在底部负数轴上移动。</p>
+</div>
+<div id="fts5-bm25-lab" class="fts5-lab-mount" aria-label="BM25 动态曲线与三篇文档排名沙盒"></div>
+</div>
+
+<div class="fts5-prose">
+<h3>拿三篇笔记亲手算一遍真实数字</h3>
+<p>光看曲线还不够踏实，我们拿一组<strong>在 SQLite 里能一字不差跑出相同小数</strong>的 10 篇迷你笔记库（全库总篇数 <code>N = 10</code>，总词数 100 → 平均长度 <code>avgdl = 10</code> 词），搜 <code>'bm25'</code> 时共 <code>n = 3</code> 篇命中，把四步算术列在纸上：</p>
+</div>
+
+<div class="fts5-math-grid">
+  <article class="fts5-math-card">
+    <span class="fts5-step-num">第 ① 步 · 词频饱和 (k₁ = 1.2)</span>
+    <h4>出现 10 次，为什么不给 10 倍分？</h4>
+    <p><code>f × 2.2 / (f + 1.2)</code> 给重复次数加了天花板 <code>k₁ + 1 = 2.20</code>：在标准篇幅下，命中 1 次得 <code>1.00</code> 分，3 次得 <code>1.57</code> 分，就算灌水复读 100 次也只有 <code>2.17</code> 分，杜绝刷词霸榜。</p>
+  </article>
+  <article class="fts5-math-card">
+    <span class="fts5-step-num">第 ② 步 · 稀有度 IDF 与对数 ln</span>
+    <h4>为什么罕见词更值钱？<code>ln</code> 是干嘛的？</h4>
+    <p><code>IDF = ln((N − n + 0.5) / (n + 0.5))</code>。自然对数 <code>ln</code> 只是个<strong>倍数压缩器</strong>（把 1000 倍悬殊压成 <code>6.91</code> 分）。当词出现在半数以上文档（<code>n ≥ N/2</code>）导致对数 <code>≤ 0</code> 时，SQLite 源码统一按 <code>0.000001</code>（<code>1e-6</code>）保底防倒扣。本例 <code>N=10, n=3</code> → <code>ln(7.5 / 3.5) ≈ <strong>0.76214</strong></code>。</p>
+  </article>
+  <article class="fts5-math-card">
+    <span class="fts5-step-num">第 ③ 步 · 篇幅公平标尺 (b = 0.75)</span>
+    <h4>同样命中 1 次，短笔记怎么赢过长流水账？</h4>
+    <p>分母乘上篇幅折算系数 <code>0.25 + 0.75 × (|D| / 10)</code>，长文分母变大、得分被摊薄：<br>
+    · <strong>笔记 #1</strong>（4 词中 3 次）：<code>6.6 / (3 + 1.2×0.55) = <strong>1.80328</strong></code><br>
+    · <strong>笔记 #2</strong>（8 词中 1 次）：<code>2.2 / (1 + 1.2×0.85) = <strong>1.08911</strong></code><br>
+    · <strong>笔记 #3</strong>（20 词中 1 次）：<code>2.2 / (1 + 1.2×1.75) = <strong>0.70968</strong></code></p>
+  </article>
+  <article class="fts5-math-card">
+    <span class="fts5-step-num">第 ④ 步 · 列权重与乘 -1 负分排序</span>
+    <h4>为什么分越负排名越靠前？</h4>
+    <p>SQL 的 <code>ORDER BY</code> 默认是<strong>升序（从小到大）</strong>。SQLite 故意将正分乘上 <code>-1</code>：<strong>笔记 #1 <code>-1.3744</code> &lt; 笔记 #2 <code>-0.8301</code> &lt; 笔记 #3 <code>-0.5409</code></strong>，直接写 <code>ORDER BY bm25(notes)</code>（或 <code>ORDER BY rank</code>）就把冠军排在第 1 行（<strong>切忌加 <code>DESC</code>！</strong>）。若传列权重 <code>bm25(notes, 10.0, 1.0)</code>，笔记 #1 标题中 1 次、正文中 2 次，加权词频升为 <code>12</code>，得分下探至 <strong><code>-1.5893</code></strong>。</p>
+  </article>
+</div>
+
+<aside class="fts5-cite" aria-label="SQLite 官方文档摘录：The bm25() function">
+<div class="fts5-cite-head">
+<span>官方原文对照 · 5.1 The bm25() Function</span>
+<a href="./sqlite-fts5-bilingual.html#sec-aux-functions">阅读完整双语章节 →</a>
+</div>
+<div class="fts5-cite-grid">
+<div class="fts5-cite-en" lang="en">The built-in auxiliary function bm25() returns a real value indicating how well the current row matches the full-text query. The better the match, the numerically smaller the value returned. Since the default sorting order is "ascending", appending "ORDER BY bm25(ft)" to a query would cause results to be returned in order from worst to best without the -1 term. In order to avoid this pitfall, the FTS5 implementation of BM25 multiplies the result by -1 before returning it.</div>
+<div class="fts5-cite-zh">内置辅助函数 bm25() 返回一个实数，表示当前行与全文查询的匹配程度；匹配越好，返回的数值越小。由于 SQL 默认排序为升序，若无 -1 项，追加“ORDER BY bm25(ft)”反而会按从差到好返回结果。为规避这一陷阱，FTS5 的 BM25 实现在返回前将结果乘以 -1。</div>
+</div>
+</aside>
+</section>
+
+<!-- ==================== 05 怎么存得省、写得快？ ==================== -->
+<section class="fts5-section" id="s5-production">
+<div class="fts5-sec-head">
+  <div class="eyebrow">05 · EXTERNAL CONTENT &amp; SEGMENT COMPACTION</div>
+  <h2>05 怎么存得省、写得快？</h2>
+  <p class="fts5-sec-sub">用外部内容表省掉双份原文空间，用索引小段合并（<code>optimize</code>）兼顾秒写与快查</p>
+</div>
+
+<div class="fts5-prose">
+<h3>1. 怎么省下一半空间？——外部内容表（<code>content='articles'</code>）+ 三个同步触发器</h3>
+<p>如果应用里本来就有一张存着主键、外键、创建时间的业务主表 <code>articles</code>，再往 FTS5 表里塞一遍长正文，<strong>整库原文就存了两份，数据库体积直接翻倍</strong>。</p>
+<p>生产环境的标准做法是在建 FTS5 表时加上 <code>content='articles', content_rowid='id'</code>：告诉 FTS5 <strong>“只存倒排目录，一字不存原文；需要高亮或读列值时，拿着编号回 <code>articles</code> 主表现查”</strong>。再给主表绑上增、删、改三个<strong>触发器（Trigger，数据库自动联动规则）</strong>，业务代码今后只管操作 <code>articles</code> 主表，索引会在同一事务内自动同步：</p>
+</div>
+
+<div class="fts5-svg-card">
+<div class="fts5-svg-title">生产环境双表分工：业务主表管唯一原文，外部内容表只管倒排目录</div>
+<div class="fts5-svg-scroll" tabindex="0" aria-label="业务主表与 FTS5 外部内容表协同架构图">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 176" role="img" aria-label="业务代码写入 articles 主表，通过增删改触发器同步维护只存倒排索引的 articles_fts 虚拟表，查询时 highlight 按 id 回主表读取原文">
+  <defs>
+    <marker id="fts5-arr-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#a64335" stroke-width="1.6"/>
+    </marker>
+    <marker id="fts5-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#77746e" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="176" fill="#faf8f3"/>
+  <rect x="18" y="24" width="256" height="128" rx="5" fill="#f0ede6" stroke="#292825"/>
+  <text x="34" y="50" font-size="13" font-weight="600" fill="#292825">业务主表 articles（唯一原文）</text>
+  <text x="34" y="74" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="#292825">id INTEGER PRIMARY KEY</text>
+  <text x="34" y="95" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="#292825">title TEXT, body TEXT</text>
+  <text x="34" y="116" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="#77746e">author_id, updated_at ...</text>
+  <text x="34" y="139" font-size="11" fill="#77746e">业务读写与外键只碰这张表</text>
+
+  <path d="M 282 66 H 468" fill="none" stroke="#a64335" stroke-width="1.6" marker-end="url(#fts5-arr-2)"/>
+  <text x="375" y="44" font-size="11.5" font-weight="600" fill="#a64335" text-anchor="middle">3 个触发器同一事务自动同步</text>
+  <text x="375" y="60" font-size="10.5" font-family="ui-monospace,Menlo,monospace" fill="#77746e" text-anchor="middle">新增 / 删旧词条 / 更新</text>
+
+  <path d="M 468 116 H 282" fill="none" stroke="#77746e" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#fts5-arr-muted)"/>
+  <text x="375" y="136" font-size="11" fill="#77746e" text-anchor="middle">highlight() / snippet() 按 id 回查原文</text>
+
+  <rect x="478" y="24" width="264" height="128" rx="5" fill="#f0ede6" stroke="#a64335"/>
+  <text x="494" y="50" font-size="13" font-weight="600" fill="#a64335">外部内容表 articles_fts</text>
+  <text x="494" y="74" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="#292825">content = 'articles'</text>
+  <text x="494" y="95" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="#292825">content_rowid = 'id'</text>
+  <text x="494" y="116" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="#292825">tokenize = 'trigram'</text>
+  <text x="494" y="139" font-size="11" fill="#292825">只存倒排目录，重复正文体积 = 0</text>
+</svg>
+</div>
+</div>
+
+<div class="fts5-prose">
+<pre><code>-- 1. 常规业务主表（保留完整类型、主键与业务字段）
+CREATE TABLE articles (
+  id INTEGER PRIMARY KEY,
+  title TEXT NOT NULL,
+  body TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+
+-- 2. FTS5 外部内容表：本身不存原文，按 id 关联主表
+CREATE VIRTUAL TABLE articles_fts USING fts5(
+  title,
+  body,
+  content = 'articles',
+  content_rowid = 'id',
+  tokenize = 'trigram'
+);
+
+-- 3. 三个同步触发器：删除与更新旧值必须走特殊 'delete' 命令传入 old 文本
+CREATE TRIGGER articles_ai AFTER INSERT ON articles BEGIN
+  INSERT INTO articles_fts(rowid, title, body)
+  VALUES (new.id, new.title, new.body);
+END;
+
+CREATE TRIGGER articles_ad AFTER DELETE ON articles BEGIN
+  INSERT INTO articles_fts(articles_fts, rowid, title, body)
+  VALUES ('delete', old.id, old.title, old.body);
+END;
+
+CREATE TRIGGER articles_au AFTER UPDATE ON articles BEGIN
+  INSERT INTO articles_fts(articles_fts, rowid, title, body)
+  VALUES ('delete', old.id, old.title, old.body);
+  INSERT INTO articles_fts(rowid, title, body)
+  VALUES (new.id, new.title, new.body);
+END;</code></pre>
+<p><strong>为什么删除触发器里要写 <code>VALUES ('delete', old.id, old.title, old.body)</code>？</strong> 因为 <code>articles_fts</code> 自己没存原文，必须拿到删除前的旧文本重新切一次词，才知道该去倒排目录里擦掉哪些词下面的编号。如果主表原本就有存量数据，建完表跑一句 <code>INSERT INTO articles_fts(articles_fts) VALUES ('rebuild');</code> 就能一键全量建好目录。</p>
+
+<h3>2. 底层为什么写得快？——追加小索引段与 <code>optimize</code> 合订</h3>
+<p>每次新存一篇笔记，如果要翻开几百兆的总词典把涉及的几百个词条原地改写一遍，写入就会卡住。FTS5 的做法很聪明：每次新写入只往书架右侧<strong>顺手放上一块崭新的小索引积木（Segment B-Tree）</strong>，完全不动旧积木；删文章时也只贴一枚<strong>作废印章（Tombstone 墓碑）</strong>。等积木攒多了（默认满 4 块后台渐进合并，或大批量导入完手动执行下面这句命令），再一次性合订成单块紧凑的大积木：</p>
+<pre><code>-- 将书架上所有零散小索引段合订为单块总词典，并彻底清除已作废的墓碑记录
+INSERT INTO articles_fts(articles_fts) VALUES ('optimize');</code></pre>
+</div>
+
+<div class="fts5-lab-wrap">
+<div class="fts5-lab-header">
+  <span class="eyebrow">INTERACTIVE CANVAS 05 · SEGMENT COMPACTION</span>
+  <p class="fts5-lab-caption">点击新写入、删除贴印章与合并优化，观看索引积木如何落入书架并在 <code>optimize</code> 时聚拢融合为单块高速 B-Tree。</p>
+</div>
+<div id="fts5-anim-merge" class="fts5-lab-mount" aria-label="FTS5 索引段积木写入、墓碑与合并动画画布"></div>
+</div>
+
+<aside class="fts5-cite" aria-label="SQLite 官方文档摘录：External Content Tables &amp; Segment B-Trees">
+<div class="fts5-cite-head">
+<span>官方原文对照 · 4.4 External Content Tables &amp; 6. The optimize Command</span>
+<a href="./sqlite-fts5-bilingual.html#sec-external-content">阅读完整双语章节 →</a>
+</div>
+<div class="fts5-cite-grid">
+<div class="fts5-cite-en" lang="en">The "content" option may be used to create an FTS5 table that stores only FTS full-text index entries. Because the column values themselves are usually much larger than the associated full-text index entries, this can save significant database space. Instead of using a single data structure on disk to store the full-text index, FTS5 uses a series of immutable b-tree like structures referred to as "segment b-trees". The "optimize" command merges all individual b-trees into a single large b-tree structure.</div>
+<div class="fts5-cite-zh">“content”选项用于创建仅存储全文索引条目的 FTS5 表；由于列原文通常远大于对应的全文索引条目，这能节省可观的数据库空间。FTS5 不使用磁盘上的单一结构存储索引，而采用一系列不可变的类 B-Tree 结构（称为“段 B-Tree”）；“optimize”命令会将所有独立小 B-Tree 合并为单个大 B-Tree 结构。</div>
+</div>
+</aside>
+</section>
+
+<!-- ==================== 06 实战自测与一页速查 ==================== -->
+<section class="fts5-section" id="s6-quiz">
+<div class="fts5-sec-head">
+  <div class="eyebrow">06 · RETRIEVAL PRACTICE &amp; CHEAT SHEET</div>
+  <h2>06 实战自测与一页速查</h2>
+  <p class="fts5-sec-sub">先不往回翻，用 5 道等长选项检验题巩固直觉；下方附开发随时查阅的 SQL 速查表与中英术语表</p>
+</div>
+
+<div class="fts5-lab-wrap">
+<div id="fts5-quiz" class="fts5-lab-mount" aria-label="FTS5 检索巩固测验"></div>
+</div>
+
+<div class="fts5-prose" id="s7-reference">
+<h3>一页 SQL 实战速查表（Cheat Sheet）</h3>
+<p>以后在项目里写 SQL 忘了参数顺序，直接回到此处复制或打印本页（已适配简洁打印版）。</p>
+</div>
+
+<div class="fts5-table-scroll">
+<table class="fts5-table fts5-cheatsheet">
+<thead>
+<tr>
+<th>高频任务</th>
+<th>可直接复用的标准 SQL 写法</th>
+<th>关键注意点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>建独立中文搜索表</td>
+<td><code>CREATE VIRTUAL TABLE docs USING fts5(title, body, meta UNINDEXED, tokenize='trigram');</code></td>
+<td>列后禁写类型与主键；无需索引列标 <code>UNINDEXED</code>。</td>
+</tr>
+<tr>
+<td>建外部内容表省空间</td>
+<td><code>CREATE VIRTUAL TABLE fts USING fts5(title, body, content='tbl', content_rowid='id', tokenize='trigram');</code></td>
+<td>必须配齐增删改触发器；删除旧值走 <code>VALUES('delete', old.id, ...)</code>。</td>
+</tr>
+<tr>
+<td>加权相关性排序</td>
+<td><code>SELECT rowid, title FROM docs WHERE docs MATCH '检索词' ORDER BY bm25(docs, 10.0, 1.0);</code></td>
+<td>越相关分值越负，保持默认升序 <code>ASC</code>，严禁加 <code>DESC</code>；无权重时可简写 <code>ORDER BY rank</code>。</td>
+</tr>
+<tr>
+<td>高亮全文与截取摘要</td>
+<td><code>SELECT highlight(docs, 1, '&lt;b&gt;', '&lt;/b&gt;'), snippet(docs, 1, '&lt;b&gt;', '&lt;/b&gt;', '…', 15) FROM docs WHERE docs MATCH '检索词';</code></td>
+<td>第 2 个参数是 <code>0</code> 起算的列序号；只能在 <code>MATCH</code> 查询中调用。</td>
+</tr>
+<tr>
+<td>1~2 字短词兼容兜底</td>
+<td><code>WHERE title LIKE '%AI%' OR body LIKE '%AI%'</code>（当输入去空白后长度 <code>&lt; 3</code> 时在应用层切换）</td>
+<td><code>trigram</code> 下少于 3 字符用 <code>MATCH</code> 必返空，必须分流到 <code>LIKE</code>。</td>
+</tr>
+<tr>
+<td>逻辑组合与列过滤</td>
+<td><code>MATCH 'title:SQLite AND ("倒排索引" OR bm25) NOT 慢查询'</code></td>
+<td><code>AND</code> / <code>OR</code> / <code>NOT</code> / <code>NEAR</code> 必须全大写；圆括号前后须显式写 <code>AND</code>。</td>
+</tr>
+<tr>
+<td>批量导入后合并与校验</td>
+<td><code>INSERT INTO docs(docs) VALUES ('optimize');</code> / <code>VALUES ('rebuild');</code> / <code>VALUES ('integrity-check');</code></td>
+<td><code>optimize</code> 归并零散段；<code>rebuild</code> 从主表重建；<code>integrity-check</code> 校验索引一致性。</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="fts5-prose">
+<h3>中英核心术语表（Glossary）</h3>
+</div>
+
+<dl class="fts5-glossary">
+<div class="fts5-glossary-item">
+<dt>倒排索引 · Inverted Index</dt>
+<dd>把“按篇号找全文”反过来整理成“按词项找出现篇号与位置清单”的目录结构。<em>易混点：</em>普通数据库 B-Tree 索引按整列前缀排序，无法加速 <code>%关键词%</code> 中间子串匹配。</dd>
+</div>
+<div class="fts5-glossary-item">
+<dt>倒排链表 · Posting List</dt>
+<dd>每个词项名下挂载的有序位置清单，依次记录该词出现在哪篇文档、哪一列及第几个词位置；多词 <code>AND</code> 搜索就是对多条有序清单找共同篇号。</dd>
+</div>
+<div class="fts5-glossary-item">
+<dt>分词器与词项 · Tokenizer &amp; Token</dt>
+<dd>建表和检索时把连续文本拆成最小检索单元（Token）并做大小写归一化的模块；保存与搜索必须走同一套切分规则才能对上目录。</dd>
+</div>
+<div class="fts5-glossary-item">
+<dt>三字符滑窗分词 · Trigram Tokenizer</dt>
+<dd>SQLite 内置的无词典分词器，按连续 3 个字符每次右移 1 位切出三元组，原生支持中文及任意子串检索；不满 3 个字符的短词需回退走 <code>LIKE</code>。</dd>
+</div>
+<div class="fts5-glossary-item">
+<dt>虚拟表 · Virtual Table</dt>
+<dd>SQLite 的模块化表接口，对外使用标准 SQL 读写语法，对内由扩展模块（如 <code>fts5</code>）自动通过多张底层影子表管理倒排目录。</dd>
+</div>
+<div class="fts5-glossary-item">
+<dt>词频饱和 · Term Frequency Saturation (<code>k₁</code>)</dt>
+<dd>BM25 中给单篇内重复词加分设上限的机制（SQLite 固定 <code>k₁ = 1.2</code>），使词频倍率渐近封顶于 <code>k₁ + 1 = 2.2</code>，防止堆砌关键词刷分。</dd>
+</div>
+<div class="fts5-glossary-item">
+<dt>逆文档频率 · Inverse Document Frequency (IDF)</dt>
+<dd>衡量词项在全库稀缺度的权重乘子，命中篇数越少单价越高，并用自然对数 <code>ln</code> 压缩量级悬殊；超过半数文档都含有的高频词按 <code>1e-6</code> 保底。</dd>
+</div>
+<div class="fts5-glossary-item">
+<dt>外部内容表 · External Content Table (<code>content=</code>)</dt>
+<dd>仅在 FTS5 中保存倒排目录、按主键回查业务主表读取原文的省空间模式，配合主表增删改触发器消除双份文本存储。</dd>
+</div>
+<div class="fts5-glossary-item">
+<dt>索引段与墓碑 · Segment B-Tree &amp; Tombstone</dt>
+<dd>FTS5 将每次新写入固化为独立的小型有序 B-Tree 段，删除仅贴作废标记（墓碑），后台或通过 <code>optimize</code> 命令将多段合订为紧凑单段。</dd>
+</div>
+</dl>
+
+<div class="fts5-prose">
+<h3>权威资料与社区延伸（Resources）</h3>
+<ul class="fts5-resources">
+<li><strong>本站精校双语文档（Knowledge）：</strong><a href="./sqlite-fts5-bilingual.html">SQLite FTS5 官方核心文档中英对照导读 →</a><br><span>完整收录官方 7 大核心章节英文原文、SQL 示例与零基础译注，支持侧边浮动目录与“只看中文”切换。</span></li>
+<li><strong>官方一手规范（Knowledge）：</strong><a href="https://www.sqlite.org/fts5.html" target="_blank" rel="noopener noreferrer">SQLite Official Documentation: FTS5 Extension ↗</a><br><span>SQLite 作者团队维护的公有领域（Public Domain）权威参考，涵盖 C 自定义分词器 API 与底层影子表编码格式。</span></li>
+<li><strong>BM25 算法奠基综述（Knowledge）：</strong><a href="https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf" target="_blank" rel="noopener noreferrer">Robertson &amp; Zaragoza (2009), <em>The Probabilistic Relevance Framework: BM25 and Beyond</em> ↗</a><br><span>由 BM25 原作者撰写的经典综述论文，系统推导词频饱和参数 <code>k₁</code>、篇幅归一化 <code>b</code> 与概率检索模型。</span></li>
+<li><strong>实践答疑社区（Wisdom）：</strong><a href="https://sqlite.org/forum/forum" target="_blank" rel="noopener noreferrer">SQLite Official Forum ↗</a><br><span>Richard Hipp 与 Dan Kennedy（FTS5 核心作者）常驻回复的高信噪比社区，适合排查大规模并发与自定义扩展边界问题。</span></li>
+</ul>
+</div>
+</section>
+</div>
+</div>
+<!-- site:related:start --><section class="lesson-related" aria-labelledby="related-title"><h2 id="related-title">继续学习</h2><a href="./learn-agent-memory.html">Agent 记忆流程讲解 →</a><a href="./learn-react-token-accumulation.html">ReAct token 如何累积 →</a><a href="./learn-llm-study.html">大模型是怎样学会与回答的？ →</a><a class="back" href="./learning.html">← 全部交互式学习</a></section><!-- site:related:end -->
+</article>
+<!-- site:comments:start --><section id="comments" class="comments" aria-label="文章评论"><h2>评论</h2><div class="giscus"></div><p class="comments-status">评论由 GitHub Discussions 提供。</p></section><!-- site:comments:end -->
+</main>
+<!-- site:footer:start --><footer class="site-footer"><span>zwhu / Tech &amp; Notes</span><a href="./learning.html">交互式学习 →</a></footer><!-- site:footer:end -->
+<script src="./assets/learning/fts5.js?v=20261213-3"></script><!-- site:comment-scripts:start --><script src="./comments-config.js?v=2"></script><script src="./comments.js?v=6" defer></script><!-- site:comment-scripts:end --><!-- site:analytics:start --><!-- Cloudflare Web Analytics --><script async type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c6667d9ae98e4234bba57cd49d2353f9"}'></script><!-- End Cloudflare Web Analytics --><!-- site:analytics:end -->
+</body></html>
