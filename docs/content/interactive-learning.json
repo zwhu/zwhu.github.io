@@ -1,14 +1,26 @@
 [
   {
+    "slug": "fts5",
+    "title": "SQLite FTS5 全文检索：从零到生产实战",
+    "description": "从十万条笔记的搜索卡顿出发，借静态结构图、SVG 动图与实时建模实验，一步步拆开倒排索引、中文 trigram 分词、MATCH 语法、BM25 手算打分与外部内容表落地。",
+    "tags": "SQLite · 全文检索与交互建模",
+    "file": "learn-fts5.html",
+    "related": [
+      "agent-memory",
+      "react-token-accumulation",
+      "llm-study"
+    ]
+  },
+  {
     "slug": "llm-study",
     "title": "大模型是怎样学会与回答的？",
     "description": "从预训练、后训练到推理，用 Attention 实验、闪卡和测验串起大模型的学习过程。",
     "tags": "大模型 · 实验与测验",
     "file": "learn-llm-study.html",
     "related": [
+      "fts5",
       "aime-paper",
-      "react-token-accumulation",
-      "pi-compaction"
+      "react-token-accumulation"
     ]
   },
   {
@@ -18,9 +30,9 @@
     "tags": "多智能体 · 论文导读",
     "file": "learn-aime-paper.html",
     "related": [
+      "fts5",
       "llm-study",
-      "react-token-accumulation",
-      "pi-compaction"
+      "react-token-accumulation"
     ]
   },
   {

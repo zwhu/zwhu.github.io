@@ -58,11 +58,13 @@ https://zwhu.github.io/
 https://zwhu.github.io/learn-agent-memory.html
 https://zwhu.github.io/learn-ai-coding-playbook.html
 https://zwhu.github.io/learn-aime-paper.html
+https://zwhu.github.io/learn-fts5.html
 https://zwhu.github.io/learn-llm-study.html
 https://zwhu.github.io/learn-pi-compaction.html
 https://zwhu.github.io/learn-react-token-accumulation.html
 https://zwhu.github.io/learning.html
 https://zwhu.github.io/shipping-with-claude-code.html
+https://zwhu.github.io/sqlite-fts5-bilingual.html
 https://zwhu.github.io/superagent-botmux.html
 https://zwhu.github.io/superagent.html
 https://zwhu.github.io/the-bitter-lesson-for-agent-memory.html

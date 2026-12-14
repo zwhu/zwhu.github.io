@@ -1,5 +1,11 @@
 [
   {
+    "path": "sqlite-fts5-bilingual.html",
+    "title": "SQLite FTS5 官方核心文档导读",
+    "excerpt": "SQLite 官方 FTS5 全文检索核心文档英中逐段对照导读：覆盖虚拟表创建、MATCH 查询语法、BM25 打分公式与负分排序、unicode61 与中文 trigram 分词器、外部内容表触发器同步及 optimize 维护命令，附零基础译注。",
+    "labels": ["SQLite Docs", "英中对照"]
+  },
+  {
     "path": "building-verification-loops-in-claude-code-with-skills.html",
     "title": "用 Skill 为 Claude Code 搭建验证循环",
     "excerpt": "把反复做的手动检查写成 Skill，让 Claude 自己检查、修复，再验证。文章用四个例子说明如何独立运行检查、嵌入现有 Skill、串联多个 Skill，或让每个 PR 都执行检查。",
