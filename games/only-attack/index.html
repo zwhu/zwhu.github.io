@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="robots" content="noindex">
+  <title>这一世，我将只攻不防 · zwhu</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="title-wrap">
+        <span class="eyebrow">2D PIXEL ARCADE</span>
+        <h1>这一世，我将只攻不防</h1>
+      </div>
+      <div class="actions">
+        <button id="reset-btn" type="button">换大厂</button>
+        <button id="mute-btn" type="button">音效: 开</button>
+        <a class="back-link" href="../../docs/index.html">回到博客</a>
+      </div>
+    </header>
+
+    <div class="stage-wrap">
+      <canvas id="game-canvas" tabindex="0" aria-label="只攻不防游戏画布，使用上下左右方向键或 WASD 出击，满怒按空格释放掀桌大招"></canvas>
+    </div>
+
+    <div class="dpad" aria-label="四向攻击与怒气大招键">
+      <button class="up" type="button" data-dir="up" aria-label="向上攻击">↑</button>
+      <button id="ult-btn" class="ult" type="button" disabled aria-label="释放怒气大招">开大</button>
+      <button class="left" type="button" data-dir="left" aria-label="向左攻击">←</button>
+      <button class="down" type="button" data-dir="down" aria-label="向下攻击">↓</button>
+      <button class="right" type="button" data-dir="right" aria-label="向右攻击">→</button>
+    </div>
+
+    <p class="hint">↑ ↓ ← → 拍碎黑话 · 金色虚线画饼勿接 · 橙砖变道 / 青砖绕后背刺 · 满怒气按空格（或连砍）掀桌清场</p>
+  </main>
+  <script type="module" src="./main.mjs"></script>
+</body>
+</html>
