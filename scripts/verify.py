@@ -27,6 +27,8 @@ def checks():
         ('Nanjing block prototype', ['node', '--test', 'games/career-rpg/proto/nanjing/tests/rules.test.mjs']),
         ('Hangzhou block prototype', ['node', '--test', 'games/career-rpg/proto/hangzhou/tests/rules.test.mjs', 'games/career-rpg/proto/hangzhou/tests/sim.test.mjs']),
         ('Career RPG Pages publish', [python, 'scripts/publish-career-rpg.py', '--check']),
+        ('Only-Attack arcade rules', ['node', '--test', 'games/only-attack/tests/rules.test.mjs']),
+        ('Only-Attack Pages publish', [python, 'scripts/publish-only-attack.py', '--check']),
         ('Verify runner tests', [python, 'scripts/test-verify.py']),
     ]
 
